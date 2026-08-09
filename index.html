@@ -3,62 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Plan — Pro Control Center</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulse">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#06141B">
+<meta name="format-detection" content="telephone=no">
+<title>Pulse — Pro Control Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg-deep: #45474D;
-    --ink: #0A0A0C;
-    --bg-card: rgba(255, 255, 255, 0.40);
-    --glass-border: rgba(255, 255, 255, 0.45);
-    --glass-highlight: rgba(255, 255, 255, 0.65);
-    --text-main: #F4F4F6;
-    --text-muted: #94A3B8;
-    --card-text: #050607;
-    --card-text-muted: #1C1E21;
+    --bg-deep: #06141B;
+    --ink: #030A0E;
+    --bg-card: rgba(37, 55, 69, 0.55);
+    --glass-border: rgba(204, 208, 207, 0.16);
+    --glass-highlight: rgba(204, 208, 207, 0.35);
+    --text-main: #CCD0CF;
+    --text-muted: #9BA8AB;
+    --card-text: #CCD0CF;
+    --card-text-muted: #9BA8AB;
     --metal-1: #D8DBDF;
     --metal-2: #9CA1A8;
     --metal-3: #6C7178;
-    --accent: #2F80FF;
-    --accent-2: #6EC1FF;
-    --accent-glow: rgba(47, 128, 255, 0.45);
+    --orange-glow: rgba(255, 138, 61, 0.35);
+    --accent: #4A5C6A;
+    --accent-2: #6B7F8E;
+    --accent-glow: rgba(74, 92, 106, 0.4);
     --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  body.light-mode {
-    --bg-deep: #F8FAFC;
-    --bg-card: rgba(255, 255, 255, 0.85);
-    --glass-border: rgba(0, 0, 0, 0.06);
-    --glass-highlight: rgba(0, 0, 0, 0.1);
-    --text-main: #0F172A;
-    --text-muted: #64748B;
-    --accent: #0284C7;
-    --accent-glow: rgba(2, 132, 199, 0.25);
-  }
-
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{margin:0; padding:0; min-height:100vh;}
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none;}
+  html,body{margin:0; padding:0; min-height:100vh; overscroll-behavior-y:none;}
+  body{ -webkit-user-select:none; user-select:none; }
+  input, textarea, select{ -webkit-user-select:text; user-select:text; }
   
   body{
     font-family:'Vazirmatn', sans-serif;
     background-color: var(--bg-deep);
     background-image: 
-      linear-gradient(128deg, transparent 4%, rgba(0,0,0,.42) 6%, transparent 9%),
-      linear-gradient(96deg, transparent 17%, rgba(0,0,0,.3) 20%, transparent 24%),
-      linear-gradient(142deg, transparent 29%, rgba(0,0,0,.38) 32%, transparent 34%),
-      linear-gradient(88deg, transparent 41%, rgba(0,0,0,.25) 44%, transparent 49%),
-      linear-gradient(133deg, transparent 55%, rgba(0,0,0,.4) 58%, transparent 61%),
-      linear-gradient(102deg, transparent 68%, rgba(0,0,0,.28) 71%, transparent 76%),
-      linear-gradient(150deg, transparent 80%, rgba(0,0,0,.45) 83%, transparent 86%),
-      linear-gradient(95deg, transparent 91%, rgba(0,0,0,.3) 94%, transparent 98%),
-      radial-gradient(circle at 90% 90%, rgba(0,0,0,0.45), transparent 45%),
-      radial-gradient(circle at 50% 100%, rgba(0,0,0,0.5), transparent 60%),
-      radial-gradient(circle at 50% 0%, rgba(0,0,0,0.35), transparent 55%);
+      radial-gradient(circle at 15% 0%, rgba(37,55,69,.55), transparent 45%),
+      radial-gradient(circle at 90% 15%, rgba(37,55,69,.35), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(3,10,14,.6), transparent 55%),
+      linear-gradient(180deg, #06141B 0%, #030A0E 100%);
     background-attachment: fixed;
     color: var(--text-main);
     display:flex; justify-content:center; overflow-x:hidden;
-    perspective: 1200px;
     transition: background-color 0.4s ease, color 0.4s ease;
   }
 
@@ -71,8 +61,8 @@
     position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.4; pointer-events: none; z-index: 0;
     animation: floatOrb 12s ease-in-out infinite alternate;
   }
-  .orb-1 { width: 340px; height: 180px; background: rgba(0,0,0,0.4); top: -60px; left: -80px; border-radius: 50%; transform: rotate(-18deg); filter: blur(90px); }
-  .orb-2 { width: 240px; height: 240px; background: rgba(10, 10, 12, 0.5); bottom: 80px; right: -60px; animation-delay: -4s; }
+  .orb-1 { width: 340px; height: 340px; background: rgba(37,55,69,0.6); top: -80px; left: -80px; border-radius: 50%; filter: blur(90px); }
+  .orb-2 { width: 260px; height: 260px; background: rgba(37,55,69,0.5); bottom: 80px; right: -60px; animation-delay: -4s; }
   @keyframes floatOrb {
     0% { transform: translate(0, 0) scale(1); }
     100% { transform: translate(30px, 40px) scale(1.08); }
@@ -80,10 +70,10 @@
 
   .app{
     width:100%; max-width:430px; min-height:100vh; position:relative; z-index:1; 
-    padding-bottom:140px; transform-style: preserve-3d;
+    padding-bottom:calc(140px + env(safe-area-inset-bottom)); transform-style: preserve-3d;
   }
   
-  .status-bar{display:flex; justify-content:space-between; align-items:center; padding:16px 26px 4px; font-size:13px; font-weight:600; color:var(--text-muted);}
+  .status-bar{display:flex; justify-content:space-between; align-items:center; padding:calc(16px + env(safe-area-inset-top)) 26px 4px; font-size:13px; font-weight:600; color:var(--text-muted);}
   header.app-header{padding:10px 22px 4px; display:flex; justify-content:space-between; align-items:flex-end; position:relative;}
   
   .app-title{
@@ -93,24 +83,40 @@
 
   .cyber-focus-btn {
     background: var(--bg-card); border: 1px solid var(--glass-border);
-    color: #050607; padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 800;
+    color: var(--text-main); padding: 6px 14px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 800;
     cursor: pointer; backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     transition: all 0.3s;
   }
   .cyber-focus-btn:active { transform: scale(0.95); }
 
-  /* BELIEVE Sticker */
-  .hero{display:flex; flex-direction:column; align-items:center; padding:18px 0 6px; transform: translateZ(30px);}
-  .greeting-hero{ display:flex; align-items:center; gap:12px; }
-  .greeting-icon{
-    width:38px; height:38px; border-radius:50%; flex-shrink:0;
-    background:linear-gradient(180deg, var(--metal-1) 0%, var(--metal-2) 48%, var(--metal-3) 100%);
-    display:flex; align-items:center; justify-content:center; font-size:16px; color:#1c2430;
-    box-shadow: inset 0 1px 1px rgba(255,255,255,.85), inset 0 -4px 8px rgba(0,0,0,.2), 0 8px 18px rgba(0,0,0,.3);
+  /* Pulse logo — realistic ECG waveform with a glowing traveling dot */
+  .hero{display:flex; flex-direction:column; align-items:center; padding:30px 0 16px; transform: translateZ(30px); position:relative;}
+  .pulse-logo-wrap{
+    width:264px; position:relative; z-index:1;
   }
-  .greeting-text{ font-family:'Vazirmatn', sans-serif; font-weight:800; font-size:22px; color:var(--text-main); margin:0; text-shadow:0 4px 16px rgba(0,0,0,.35); }
+  .pulse-logo{ width:100%; height:auto; overflow:visible; }
+  .p-pulse-line{ opacity:.95; }
+  .p-pulse-sweep{
+    stroke-dasharray: 46 900;
+    stroke-dashoffset: 0;
+    animation: sweepMove 3.2s linear infinite;
+    opacity:.95;
+  }
+  .p-pulse-sweep-core{
+    stroke-dasharray: 14 932;
+    stroke-dashoffset: 0;
+    animation: sweepMove 3.2s linear infinite;
+  }
+  @keyframes sweepMove{
+    to{ stroke-dashoffset: -946; }
+  }
+  .pulse-logo-text{
+    font-family:'Vazirmatn', sans-serif; font-weight:900; font-size:32px; letter-spacing:4px;
+    color:var(--text-main); margin:10px 0 0;
+    text-shadow:0 4px 20px rgba(0,0,0,.4), 0 0 30px rgba(255,84,73,.15);
+  }
 
-  /* System Charge Bar */
+  /* Pulse of the Day Bar */
   .energy-core-wrap { 
     width: calc(100% - 44px); margin: 10px 22px 0; background: var(--bg-card); 
     border: 1px solid var(--glass-border); border-radius: 18px; padding: 12px 16px; 
@@ -118,8 +124,20 @@
     transform: translateZ(20px);
   }
   .energy-info { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--text-main); margin-bottom: 6px; letter-spacing: 0.5px; }
-  .energy-bar-bg { width: 100%; height: 8px; background: rgba(128,128,128,0.1); border-radius: 4px; overflow: hidden; border: 1px solid var(--glass-border); }
-  .energy-bar-fill { height: 100%; background: linear-gradient(90deg, var(--metal-3), var(--metal-1)); width: 0%; transition: width 0.5s ease; }
+  .energy-bar-bg { width: 100%; height: 9px; background: #000; border-radius: 5px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); }
+  .energy-bar-fill {
+    height: 100%; background: linear-gradient(90deg, #08090B, #1C1E22); width: 0%;
+    transition: width 0.5s ease; position:relative; overflow:hidden;
+  }
+  .energy-bar-fill::after{
+    content:""; position:absolute; top:0; bottom:0; left:-40%; width:40%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+    animation: energyShimmer 2.4s ease-in-out infinite;
+  }
+  @keyframes energyShimmer{
+    0%{ left:-40%; }
+    100%{ left:100%; }
+  }
 
   .hero-caption{margin-top:6px; font-size:13px; color:var(--text-muted); font-weight:600; text-align:center;}
   
@@ -140,54 +158,76 @@
     position:relative; z-index:40; transform-style: preserve-3d;
   }
   
-  .composer-type-toggle{display:flex; background:rgba(128,128,128,0.08); border-radius:18px; padding:4px; border:1px solid var(--glass-border);}
+  .composer-type-toggle{display:flex; background:rgba(204,208,207,0.10); border-radius:18px; padding:4px; border:1px solid var(--glass-border);}
   .type-btn{flex:1; background:transparent; border:none; padding:8px; border-radius:14px; font-family:inherit; font-size:12px; font-weight:700; color:var(--text-muted); cursor:pointer; transition:all 0.3s;}
-  .type-btn.active{background:var(--ink); color:var(--text-main); box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+  .type-btn.active{
+    background: linear-gradient(180deg, #ffffff 0%, #EAF1F5 60%, #CFE0EA 100%);
+    color:#0A1218;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.9), 0 10px 24px rgba(0,0,0,.3);
+  }
 
   .composer input{width:100%; background:transparent; border:none; color:var(--text-main); font-family:inherit; font-size:14px; font-weight:600; padding:8px 6px; outline:none;}
   .composer input::placeholder{color:var(--text-muted); opacity:0.85;}
   .composer-actions{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;}
   
   .date-btn{
-    display:flex; align-items:center; gap:6px; background:var(--ink);
-    border:1px solid var(--glass-border); border-radius:16px; padding:8px 12px;
-    font-family:inherit; font-size:12px; font-weight:600; color:var(--text-muted); cursor:pointer;
+    display:flex; align-items:center; gap:6px;
+    background: linear-gradient(180deg, #ffffff 0%, #EAF1F5 100%);
+    border:1px solid rgba(0,0,0,.08); border-radius:16px; padding:8px 12px;
+    font-family:inherit; font-size:12px; font-weight:600; color:#0A1218; cursor:pointer;
   }
-  .date-btn.has-date{color:#F87171; border-color:rgba(248,113,113,0.4); background:rgba(248,113,113,0.1);}
+  .date-btn.has-date{color:#B91C1C; border-color:rgba(185,28,28,.25); background:linear-gradient(180deg, #ffffff 0%, #EAF1F5 100%);}
 
   /* Jalali Picker */
   .picker{
-    position:absolute; bottom:calc(100% + 12px); right:0; width:288px; padding:16px;
-    background: var(--ink); border: 1px solid var(--glass-border);
-    border-radius:24px; backdrop-filter:blur(30px); box-shadow:0 30px 60px rgba(0,0,0,0.3);
-    display:none; z-index:100;
+    position:absolute; bottom:calc(100% + 12px); right:0; width:300px; padding:20px;
+    background: #EAF1F5;
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius:28px; backdrop-filter:blur(30px) saturate(160%);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.6),
+      0 30px 70px rgba(0,0,0,.55);
+    display:none; z-index:100; overflow:hidden;
+  }
+  .picker, .picker *{ color:#0A1218; }
+  .picker::before{
+    content:""; position:absolute; top:0; left:12%; right:12%; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(0,0,0,.12), transparent);
   }
   .picker.open{display:block; animation:popIn .3s var(--spring);}
   @keyframes popIn{from{opacity:0; transform:scale(0.9) translateY(10px);} to{opacity:1; transform:scale(1) translateY(0);}}
   
-  .picker-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
-  .picker-head .ym{font-weight:800; font-size:14px; color:var(--text-main);}
-  .picker-nav{background:var(--bg-card); border:1px solid var(--glass-border); width:28px; height:28px; border-radius:10px; cursor:pointer; color:var(--text-main);}
-  
-  .weekrow, .daygrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center;}
-  .weekrow span{font-size:11px; color:var(--text-muted); font-weight:700;}
-  .daygrid button{
-    background:transparent; border:none; color:var(--text-main); font-family:inherit; font-size:13px; font-weight:600;
-    padding:8px 0; border-radius:12px; cursor:pointer;
+  .picker-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; position:relative; z-index:1;}
+  .picker-head .ym{font-weight:800; font-size:14px;}
+  .picker-nav{
+    background:linear-gradient(180deg, #ffffff, #CFE0EA);
+    border:1px solid rgba(0,0,0,.08); width:30px; height:30px; border-radius:50%; cursor:pointer;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 4px 10px rgba(0,0,0,.12);
   }
-  .daygrid button:hover{background:rgba(128,128,128,0.1);}
-  .daygrid button.today{color:#F87171; font-weight:800; background:rgba(248,113,113,0.15);}
-  .daygrid button.selected{background:var(--text-main); color:var(--ink); font-weight:800;}
+  
+  .weekrow, .daygrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; position:relative; z-index:1;}
+  .weekrow span{font-size:11px; font-weight:700; opacity:.55;}
+  .daygrid button{
+    background:transparent; border:1px solid transparent; font-family:inherit; font-size:13px; font-weight:600;
+    padding:8px 0; border-radius:12px; cursor:pointer; transition:background .2s ease;
+  }
+  .daygrid button:hover{background:rgba(0,0,0,.05);}
+  .daygrid button.today{color:#D93B31 !important; font-weight:800; background:rgba(217,59,49,0.10); border-color:rgba(217,59,49,.25);}
+  .daygrid button.selected{
+    background:linear-gradient(180deg, #ffffff, #CFE0EA);
+    color:#0A1218 !important; font-weight:800; border-color:rgba(0,0,0,.08);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 6px 14px rgba(0,0,0,.12);
+  }
   .daygrid button.empty{visibility:hidden;}
 
-  .time-row{display:flex; align-items:center; gap:8px; margin-top:14px; padding-top:14px; border-top:1px solid var(--glass-border);}
-  .time-row label{font-size:12px; font-weight:700; color:var(--text-muted);}
+  .time-row{display:flex; align-items:center; gap:8px; margin-top:14px; padding-top:14px; border-top:1px solid rgba(0,0,0,.08); position:relative; z-index:1;}
+  .time-row label{font-size:12px; font-weight:700; opacity:.6;}
   .time-row select{
-    flex:1; background:var(--ink); border:1px solid var(--glass-border);
-    padding:6px; border-radius:12px; font-family:inherit; font-weight:700; color:var(--text-main); outline:none; text-align:center;
+    flex:1; background:#ffffff; border:1px solid rgba(0,0,0,.1);
+    padding:7px; border-radius:12px; font-family:inherit; font-weight:700; outline:none; text-align:center;
   }
-  .picker-foot{display:flex; justify-content:space-between; margin-top:14px;}
-  .picker-foot button{background:none; border:none; font-family:inherit; font-size:12px; font-weight:700; color:var(--text-muted); cursor:pointer;}
+  .picker-foot{display:flex; justify-content:space-between; margin-top:14px; position:relative; z-index:1;}
+  .picker-foot button{background:none; border:none; font-family:inherit; font-size:12px; font-weight:700; opacity:.6; cursor:pointer; color:#0A1218;}
 
   .day-selector{display:none; gap:5px; flex-wrap:wrap; width:100%; margin-top:4px;}
   .day-chip-btn{
@@ -195,17 +235,21 @@
     padding:6px 10px; border-radius:12px; font-family:inherit; font-size:11px; 
     font-weight:700; color:var(--text-muted); cursor:pointer; transition: all 0.2s;
   }
-  .day-chip-btn.selected{background:var(--accent); color:#000; border-color:var(--accent); font-weight:800;}
+  .day-chip-btn.selected{
+    background: linear-gradient(180deg, var(--metal-1) 0%, var(--metal-2) 48%, var(--metal-3) 100%);
+    color:#0F1A20; border-color:transparent; font-weight:800;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.85), inset 0 -6px 10px rgba(0,0,0,.22), 0 10px 24px rgba(0,0,0,.35);
+  }
   .routine-time-row{ display:flex; align-items:center; gap:8px; width:100%; margin-top:8px; font-size:12px; color:var(--text-muted); }
   .routine-time-row select{
-    flex:1; background:var(--ink); border:1px solid var(--glass-border); color:#E7EAF0;
+    flex:1; background:#EAF1F5; border:1px solid rgba(0,0,0,.1); color:#0A1218;
     padding:6px; border-radius:12px; font-family:inherit; font-weight:700; outline:none; text-align:center;
   }
 
   .add-btn{
-    background: linear-gradient(135deg, var(--accent), #0284C7); border:none; color:#fff;
+    background: linear-gradient(180deg, #ffffff 0%, #EAF1F5 60%, #CFE0EA 100%); border:none; color:#0A1218;
     border-radius:16px; padding:8px 18px; font-family:inherit; font-weight:800; cursor:pointer; margin-right:auto;
-    box-shadow: 0 4px 20px var(--accent-glow); transition: all 0.3s;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.9), 0 10px 24px rgba(0,0,0,.3); transition: all 0.3s;
   }
 
   /* Scratchpad */
@@ -245,7 +289,7 @@
     position:relative; transition:all .4s var(--spring);
     transform: translateZ(15px);
   }
-  .task-card.done{opacity:0.4; filter:grayscale(90%); background:var(--ink); transform: translateZ(5px);}
+  .task-card.done{opacity:0.4; filter:grayscale(90%); background:rgba(255,255,255,.04); transform: translateZ(5px);}
 
   .flame-overdue { border-color: rgba(239, 68, 68, 0.7); background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), var(--bg-card)); }
   .flame-today { border-color: rgba(249, 115, 22, 0.6); background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), var(--bg-card)); }
@@ -262,7 +306,11 @@
     background:var(--ink); display:flex; align-items:center; justify-content:center;
     cursor:pointer; color:var(--text-main); transition: all 0.2s;
   }
-  .task-card.done .check-btn{background:var(--text-main); color:var(--ink); border-color:var(--text-main);}
+  .task-card.done .check-btn{
+    background: linear-gradient(180deg, var(--metal-1) 0%, var(--metal-2) 48%, var(--metal-3) 100%);
+    color: #0F1A20; border-color:transparent;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.85), inset 0 -6px 10px rgba(0,0,0,.22), 0 10px 24px rgba(0,0,0,.35);
+  }
   
   .del-btn{
     position:absolute; left:16px; top:-8px; background:var(--ink); border:1px solid var(--glass-border); color:#F87171; border-radius:50%; width:24px; height:24px; font-size:12px; display:flex; align-items:center; justify-content:center; cursor:pointer;
@@ -286,10 +334,10 @@
 
   .chart-stem{ stroke:rgba(255,255,255,.16); stroke-width:2; stroke-linecap:round; transition:all .4s var(--spring); }
   .chart-dot{ fill:rgba(255,255,255,.5); stroke:none; transition:all .3s var(--spring); }
-  .chart-stem.selected{ stroke:#0A0B0D; stroke-width:5; filter:drop-shadow(0 3px 8px rgba(0,0,0,.5)); }
-  .chart-dot.selected{ fill:#0A0B0D; r:8; filter:drop-shadow(0 3px 8px rgba(0,0,0,.55)); }
+  .chart-stem.selected{ stroke:var(--accent-2); stroke-width:5; filter:drop-shadow(0 3px 8px var(--accent-glow)); }
+  .chart-dot.selected{ fill:var(--accent-2); r:8; filter:drop-shadow(0 3px 8px var(--accent-glow)); }
   .chart-dot-shine{ fill:rgba(255,255,255,.75); pointer-events:none; }
-  .chart-pulse{ fill:none; stroke:#0A0B0D; stroke-width:2; opacity:.6; transform-box:fill-box; transform-origin:center; animation:pulseRing 1.4s ease-out infinite; }
+  .chart-pulse{ fill:none; stroke:var(--accent-2); stroke-width:2; opacity:.6; transform-box:fill-box; transform-origin:center; animation:pulseRing 1.4s ease-out infinite; }
   @keyframes pulseRing{ 0%{ transform:scale(1); opacity:.55; } 100%{ transform:scale(2.6); opacity:0; } }
   .chart-daylabel{ font-size:10px; font-weight:700; fill:var(--text-muted); }
   .chart-daylabel.selected{ fill:var(--text-main); font-weight:800; }
@@ -381,7 +429,7 @@
   
   .pro-day-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .pro-day-title { font-size: 14px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-  .pro-day-stat { font-size: 12px; font-weight: 900; color: #050607; }
+  .pro-day-stat { font-size: 12px; font-weight: 900; color: var(--text-main); }
   
   .pro-day-details {
     margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--glass-border);
@@ -418,22 +466,15 @@
   .pr-list{display: flex; flex-direction: column; gap: 8px;}
   .pr-item{display: flex; justify-content: space-between; align-items: center; background: var(--ink); padding: 10px 14px; border-radius: 14px; border: 1px solid var(--glass-border);}
   .pr-title { font-size: 12px; font-weight: 700; color: var(--text-main); }
-  .pr-val { font-size: 12px; font-weight: 800; color: #050607; }
+  .pr-val { font-size: 12px; font-weight: 800; color: var(--text-main); }
 
   /* Settings Cards */
   .settings-card{padding:20px; border-radius:28px; background:var(--bg-card); border:1px solid var(--glass-border); margin:0 22px 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.15);}
   .settings-card h4{margin:0 0 6px; font-size:14px; color:var(--text-main);}
   .settings-card p{margin:0; font-size:12.5px; color:var(--text-muted); line-height:1.7;}
-  
-  .theme-switch-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
-  .theme-toggle-btn {
-    background: var(--ink); border: 1px solid var(--glass-border); padding: 8px 16px; border-radius: 999px;
-    color: var(--text-main); font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px;
-    transition: all 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-  }
 
   .btn{width:100%; padding:14px; border-radius:999px; border:none; cursor:pointer; font-family:inherit; font-size:13.5px; font-weight:700; margin-top:10px; transition: all 0.3s;}
-  .btn-primary{background: linear-gradient(135deg, var(--accent), #0284C7); color:#fff; box-shadow: 0 5px 20px var(--accent-glow);}
+  .btn-primary{background: linear-gradient(180deg, #ffffff 0%, #EAF1F5 60%, #CFE0EA 100%); color:#0A1218; box-shadow: inset 0 1px 1px rgba(255,255,255,.9), 0 10px 24px rgba(0,0,0,.3);}
   .btn-ghost{background:var(--ink); color:#F87171; border:1px solid rgba(248,113,113,0.3);}
 
   /* Cyber Focus Mode */
@@ -446,109 +487,118 @@
 
   /* Floating Bottom Nav */
   .bottom-nav{
-    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateZ(40px);
+    position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); left:50%;
+    transform:translateX(-50%) translateZ(40px);
     width:calc(100% - 32px); max-width:400px; display:flex; justify-content:space-around; align-items:center;
-    padding:12px 10px; border-radius:999px; background: var(--bg-card);
-    border:1px solid var(--glass-border); backdrop-filter:blur(30px) saturate(180%);
-    box-shadow: 0 25px 50px rgba(0,0,0,0.25); z-index:90;
+    padding:12px 10px; border-radius:999px; background: rgba(6,20,27,0.85);
+    border:1px solid var(--glass-border); backdrop-filter:blur(20px) saturate(180%);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25); z-index:90; overflow:hidden;
   }
   .nav-btn{
-    background:none; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px;
-    padding:6px 14px; border-radius:999px; color:var(--text-muted); font-family:inherit; transition: all 0.3s;
+    background:none; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    padding:10px 16px; border-radius:999px; color:var(--text-muted); font-family:inherit;
+    transition: transform .25s var(--spring); position:relative; z-index:1;
   }
+  .nav-btn:active{ transform: scale(.9); }
   .nav-btn span{font-size:10px; font-weight:700;}
-  .nav-btn.active{color:var(--text-main); background:var(--ink); border: 1px solid var(--glass-border); box-shadow: 0 4px 15px rgba(0,0,0,0.15);}
+  .nav-btn svg{ position:relative; z-index:2; display:block; }
+  .nav-btn.active{ color:#fff; background:transparent; border:none; box-shadow:none; }
+  .nav-btn.active::before{
+    content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+    width:44px; height:4px; border-radius:3px; background:#fff; box-shadow:0 0 10px rgba(255,255,255,1);
+    z-index:2;
+  }
+  .nav-btn.active::after{
+    content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+    width:80px; height:60px;
+    background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0) 90%);
+    clip-path: polygon(32% 0%, 68% 0%, 94% 100%, 6% 100%);
+    z-index:1; pointer-events:none;
+  }
 
-  .view{display:none;}
+  .view{display:none; min-height:calc(100vh - 180px);}
   .view.active{display:block;}
 
-  /* ===== Recovery / Body Map view ===== */
-  .rec-stats{display:flex; justify-content:space-between; padding:6px 22px 8px; transform-style: preserve-3d;}
-  .rec-stat{text-align:center;}
-  .rec-stat b{font-size:36px; font-weight:900; display:block; text-shadow:0 4px 20px var(--accent-glow); color:var(--text-main);}
-  .rec-stat span{font-size:10.5px; color:var(--text-muted); font-weight:700; letter-spacing:.03em; display:block; margin-top:4px; line-height:1.5; max-width:120px;}
+  /* ===== Roadmap view ===== */
+  .rm-hero{ padding:4px 22px 0; }
+  .rm-hero h2{ font-size:19px; font-weight:900; line-height:1.6; margin:0 0 6px; color:var(--text-main); }
+  .rm-hero p{ font-size:12px; color:var(--text-muted); line-height:1.8; margin:0; }
 
-  .rec-stage{position:relative; height:480px; margin-top:6px; overflow:hidden;}
-  .rec-body-wrap{
-    position:absolute; top:0; right:50%; transform:translateX(50%);
-    transition:transform .6s var(--spring); width:210px; z-index:2;
+  .rm-progress-wrap{ padding:14px 22px 0; }
+  .rm-progress-bar{ height:8px; background:#000; border-radius:5px; overflow:hidden; border:1px solid rgba(255,255,255,.12); }
+  .rm-progress-fill{ height:100%; background:linear-gradient(90deg, var(--metal-3), var(--metal-1)); width:0%; transition:width .5s ease; }
+  .rm-progress-label{ font-size:11px; color:var(--text-muted); margin-top:6px; font-weight:700; }
+
+  .rm-chain{ display:flex; flex-wrap:wrap; gap:6px; padding:14px 22px 0; }
+  .rm-chain span.node{ font-size:10.5px; font-weight:700; color:var(--text-main); background:rgba(255,255,255,.10); border:1px solid var(--glass-border); padding:5px 10px; border-radius:10px; }
+  .rm-chain span.arrow{ font-size:11px; color:var(--text-muted); align-self:center; }
+
+  .rm-section-title{ font-size:15px; font-weight:900; color:var(--text-main); margin:26px 22px 4px; display:flex; align-items:center; gap:8px; }
+  .rm-section-title::after{ content:''; flex:1; height:1px; background:var(--glass-border); }
+
+  .rm-stages{ padding:10px 22px 0; display:flex; flex-direction:column; gap:12px; }
+  .stage-card{
+    background:var(--bg-card); border:1px solid var(--glass-border); border-radius:22px; padding:16px;
+    backdrop-filter:blur(24px);
   }
-  .rec-stage.panel-open .rec-body-wrap{ transform:translateX(calc(50% + 76px)); }
-  .rec-body-wrap svg{ width:100%; overflow:visible; filter:drop-shadow(0 0 20px rgba(255,255,255,.10)); }
-
-  .rec-muscle{ cursor:pointer; fill:url(#recMuscleBase); stroke:rgba(0,0,0,.35); stroke-width:1; transition:filter .3s ease; }
-  .rec-muscle:hover{ filter:brightness(1.15); }
-  .rec-muscle.active{ fill:url(#recMuscleActive); filter:drop-shadow(0 0 12px var(--red-glow, rgba(248,113,113,.45))); stroke:rgba(0,0,0,.5); }
-  .rec-solid{ fill:#0c1016; }
-
-  .rec-reset{
-    position:absolute; bottom:10px; right:calc(50% - 96px); width:32px; height:32px; border-radius:50%;
-    background:var(--bg-card); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center;
-    color:var(--text-muted); cursor:pointer; backdrop-filter:blur(14px); z-index:3; font-size:14px;
+  .stage-head{ display:flex; align-items:center; gap:12px; cursor:pointer; }
+  .stage-icon{
+    width:38px; height:38px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(204,208,207,.08); border:1px solid var(--glass-border);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.15), 0 6px 16px var(--ic-glow, rgba(0,0,0,.25));
+    font-size:19px; line-height:1;
   }
+  .stage-icon.complete{ background:linear-gradient(180deg,#4ADE80,#16A34A) !important; box-shadow: inset 0 1px 1px rgba(255,255,255,.8), 0 6px 16px rgba(34,197,94,.35) !important; border-color:transparent !important; }
+  .stage-icon.dash{ background:rgba(255,255,255,.10); color:var(--text-muted); font-weight:900; font-size:14px; }
+  .stage-title-wrap{ flex:1; min-width:0; }
+  .stage-title-wrap h3{ font-size:14px; font-weight:800; color:var(--text-main); margin:0; }
+  .stage-title-wrap p{ font-size:11px; color:var(--text-muted); margin:2px 0 0; }
+  .stage-chevron{ font-size:10px; color:var(--text-muted); transition:transform .3s var(--spring); flex-shrink:0; }
+  .stage-card.open .stage-chevron{ transform:rotate(180deg); }
 
-  .rec-panel{
-    position:absolute; top:4px; left:-260px; width:222px; min-height:400px;
-    background:var(--bg-card); border:1px solid var(--glass-border); border-radius:24px; padding:18px;
-    backdrop-filter:blur(30px) saturate(180%); box-shadow:0 25px 50px rgba(0,0,0,.4);
-    transition:left .55s var(--spring), opacity .4s ease; opacity:0; z-index:4;
+  .stage-body{
+    overflow:hidden; max-height:0; opacity:0; margin-top:0;
+    transition:max-height .35s ease, opacity .25s ease, margin-top .35s ease;
   }
-  .rec-stage.panel-open .rec-panel{ left:6px; opacity:1; }
-  .rec-panel .rec-close{ position:absolute; top:14px; left:14px; width:22px; height:22px; border-radius:50%; background:var(--ink); border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center; color:var(--text-muted); cursor:pointer; font-size:11px; }
-  .rec-panel h3{ font-size:18px; font-weight:800; margin:4px 0 2px; color:#050607; }
-  .rec-panel .rec-sub{ font-size:10.5px; color:var(--text-muted); margin-bottom:14px; }
-  .rec-row{ margin-bottom:12px; }
-  .rec-label{ font-size:10px; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:.04em; margin-bottom:5px; }
-  .rec-val{ font-size:14px; font-weight:800; color:#F87171; }
-  .rec-ex-list{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:7px; }
-  .rec-ex-list li{ font-size:12px; background:rgba(255,255,255,.03); border:1px solid var(--glass-border); border-radius:12px; padding:8px 10px; display:flex; align-items:center; gap:7px; }
-  .rec-ex-list li::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+  .stage-body.expanded{ opacity:1; margin-top:14px; }
 
-  .rec-hint{ text-align:center; font-size:11.5px; color:var(--text-muted); margin-top:10px; padding:0 30px; line-height:1.8; }
-
-  /* ============ CHROME GLASS RE-SKIN ============ */
-  .energy-core-wrap, .composer, .scratchpad-wrap, .task-card,
-  .analytics-overview, .pro-day-card, .stat-box, .pr-card, .settings-card,
-  .rec-panel, .streak-pill, .picker-nav, .g-tile, .day-box {
-    --text-main: var(--card-text);
-    --text-muted: var(--card-text-muted);
+  .rm-row{
+    display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.14); border:1px solid var(--glass-border);
+    border-radius:14px; padding:9px 12px; margin-bottom:7px;
   }
-  .task-card.done{ background:rgba(255,255,255,.05) !important; }
-
-  /* small inset chips: transparent glass instead of solid black */
-  .date-btn, .day-chip-btn, .scratchpad-input, .check-btn, .theme-toggle-btn,
-  .pr-item, .del-btn, .rec-panel .rec-close, #btnExport {
-    background: rgba(255,255,255,.14) !important;
-    border: 1px solid rgba(255,255,255,.28) !important;
-    color: #050607 !important;
+  .rm-row.done{ background:rgba(34,197,94,.16); border-color:rgba(34,197,94,.45); }
+  .rm-row .rm-check{
+    width:18px; height:18px; border-radius:5px; border:1.5px solid var(--glass-border); background:transparent;
+    display:flex; align-items:center; justify-content:center; font-size:10px; color:transparent; flex-shrink:0; cursor:pointer;
   }
-  .date-btn.has-date{ color:#B91C1C !important; border-color:rgba(185,28,28,.4) !important; }
-  .del-btn{ color:#B91C1C !important; }
-  .pr-item .pr-title, .pr-item .pr-val{ color:#050607 !important; }
-  .metric-reason-item{ color:#050607 !important; }
-  .okr-field input{ color:#050607 !important; }
+  .rm-row.done .rm-check{ background:#22C55E; border-color:#22C55E; color:#04140A; }
+  .rm-row .rm-info{ flex:1; min-width:0; }
+  .rm-row .rm-topic{ font-size:12.5px; font-weight:700; color:var(--text-main); }
+  .rm-row.done .rm-topic{ text-decoration:line-through; color:#15803D; }
+  .rm-row .rm-meta{ font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.6; }
+  .rm-row .rm-time{ font-size:10px; font-weight:700; color:var(--text-muted); background:rgba(255,255,255,.15); padding:3px 8px; border-radius:8px; flex-shrink:0; white-space:nowrap; }
 
-  /* metallic active / selected / primary states */
-  .day-chip-btn.selected, .type-btn.active, .daygrid button.selected, .nav-btn.active,
-  .task-card.done .check-btn, .add-btn, .btn-primary {
-    background: linear-gradient(180deg, var(--metal-1) 0%, var(--metal-2) 48%, var(--metal-3) 100%) !important;
-    color: #1c2430 !important;
-    border-color: transparent !important;
-    box-shadow:
-      inset 0 1px 1px rgba(255,255,255,.85),
-      inset 0 -6px 10px rgba(0,0,0,.22),
-      0 10px 24px rgba(0,0,0,.35) !important;
+  .rm-tags{ display:flex; flex-wrap:wrap; gap:7px; padding:12px 22px 0; }
+  .rm-tag{ font-size:11px; font-weight:700; color:var(--text-muted); background:rgba(255,255,255,.10); border:1px solid var(--glass-border); padding:5px 11px; border-radius:10px; text-decoration:line-through; text-decoration-color:rgba(255,255,255,.25); }
+
+  .rm-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; padding:12px 22px 0; }
+  .rm-stat-box{ background:var(--bg-card); border:1px solid var(--glass-border); border-radius:16px; padding:14px; text-align:center; }
+  .rm-stat-box b{ font-size:16px; font-weight:900; color:var(--text-main); display:block; }
+  .rm-stat-box span{ font-size:10px; color:var(--text-muted); margin-top:3px; display:block; line-height:1.5; }
+
+  .rm-quote{ margin:26px 22px 0; padding:16px 18px; border-radius:18px; background:rgba(255,255,255,.08); border-right:3px solid var(--metal-1); }
+  .rm-quote p{ font-size:13px; font-weight:700; color:var(--text-main); line-height:1.8; margin:0; }
+  .rm-quote span{ font-size:10.5px; color:var(--text-muted); margin-top:8px; display:block; }
+
+  .rm-pills-wrap{ padding:14px 22px 0; }
+  .rm-pills{ display:flex; background:rgba(204,208,207,0.10); border-radius:18px; padding:4px; border:1px solid var(--glass-border); }
+  .rm-pill{ flex:1; background:transparent; border:none; padding:10px; border-radius:14px; font-family:inherit; font-size:12.5px; font-weight:700; color:var(--text-muted); cursor:pointer; transition:all .3s; }
+  .rm-pill.active{
+    background: linear-gradient(180deg, #ffffff 0%, #EAF1F5 60%, #CFE0EA 100%);
+    color:#0A1218; box-shadow: inset 0 1px 1px rgba(255,255,255,.9), 0 6px 14px rgba(0,0,0,.2);
   }
-
-  .bottom-nav{ background: var(--bg-card) !important; border-color: var(--glass-border) !important; }
-  .nav-btn{ color: var(--card-text-muted) !important; }
-
-  .energy-bar-fill, .pro-progress-fill{
-    background: linear-gradient(90deg, var(--metal-3), var(--metal-1)) !important;
-    box-shadow:none !important;
-  }
-  .pro-progress-track{ background: rgba(255,255,255,.12) !important; }
-  .analytics-ring{ color:#fff !important; }
+  .rm-page{ display:none; }
+  .rm-page.active{ display:block; animation:fadeIn .3s ease; }
 
   /* --- انیمیشن ورود آبشاری کارت‌ها --- */
   @keyframes staggerFadeIn {
@@ -590,12 +640,10 @@
     transition: all 0.4s var(--spring);
   }
   .pro-segment.done {
-    background: linear-gradient(135deg, var(--accent), #A855F7);
+    background: linear-gradient(135deg, var(--accent), #253745);
     box-shadow: 0 0 10px var(--accent-glow);
     border-color: transparent;
   }
-  body.light-mode .pro-segment { background: rgba(0,0,0,0.06); }
-  body.light-mode .pro-segment.done { background: linear-gradient(135deg, var(--accent), #0284C7); }
 
   /* --- استایل باکس تحلیل‌های متنی پویا --- */
   .dynamic-insight {
@@ -635,26 +683,43 @@
   <main>
     <!-- HOME VIEW -->
     <section id="view-home" class="view active">
-      <header class="app-header">
-        <div>
-          <div class="greeting">سیستم مدیریت زمان</div>
-          <div class="app-title">Plan</div>
-        </div>
-        <button class="cyber-focus-btn" id="startFocusBtn">⚡ حالت تمرکز</button>
-      </header>
 
       <div class="hero">
-        <div class="greeting-hero">
-          <span class="greeting-icon">✦</span>
-          <h2 class="greeting-text" id="heroGreeting">صبح بخیر، Mikaeel</h2>
+        <div class="pulse-logo-wrap">
+          <svg class="pulse-logo" viewBox="0 0 240 44">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FF8A80" stop-opacity="0"/>
+                <stop offset="10%" stop-color="#B33A32"/>
+                <stop offset="50%" stop-color="#8C2A24"/>
+                <stop offset="90%" stop-color="#B33A32"/>
+                <stop offset="100%" stop-color="#FF8A80" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FF2D2D" stop-opacity="0"/>
+                <stop offset="50%" stop-color="#FFDAD4"/>
+                <stop offset="100%" stop-color="#FF2D2D" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="sweepBlur" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="2.2"/>
+              </filter>
+            </defs>
+            <path id="ecgPath" class="p-pulse-line"
+              d="M0,22 L14,22 C17,22 18,14 21,14 C24,14 25,22 28,22 L40,22 L45,26 L50,2 L55,36 L60,22 L74,22 C79,22 82,11 88,11 C94,11 97,22 102,22 L110,22
+                 L124,22 C127,22 128,14 131,14 C134,14 135,22 138,22 L150,22 L155,26 L160,2 L165,36 L170,22 L184,22 C189,22 192,11 198,11 C204,11 207,22 212,22 L240,22"
+              fill="none" stroke="url(#lineGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <use href="#ecgPath" xlink:href="#ecgPath" class="p-pulse-sweep" filter="url(#sweepBlur)"
+              fill="none" stroke="url(#sweepGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <use href="#ecgPath" xlink:href="#ecgPath" class="p-pulse-sweep-core"
+              fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
-        <div class="hero-caption">سیستم پایدار و شناور ⚡</div>
-        <div class="streak-pill"><span id="streakText">سیکل فعال</span></div>
+        <h1 class="pulse-logo-text">Pulse</h1>
       </div>
 
       <div class="energy-core-wrap">
         <div class="energy-info">
-          <span>شارژ سیستم (System Charge)</span>
+          <span>نبض روز</span>
           <span id="energyPctText">۰٪</span>
         </div>
         <div class="energy-bar-bg">
@@ -668,7 +733,7 @@
             <button class="type-btn active" data-type="once">تسک‌ زمان‌دار</button>
             <button class="type-btn" data-type="routine">روتین هفتگی</button>
           </div>
-          <input type="text" id="titleInput" placeholder="ثبت دستور جدید در پلان..." autocomplete="off">
+          <input type="text" id="titleInput" placeholder="ثبت دستور جدید در پالس..." autocomplete="off">
           
           <div class="composer-actions">
             <div style="position:relative;" id="datePickerContainer">
@@ -773,25 +838,11 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-top: 30px; font-size: 11px; color: var(--text-muted); opacity: 0.7; font-weight: 700;">
-        طراحی‌شده و توسعه‌یافته توسط Mikaeel Roghanian
-      </div>
     </section>
 
     <!-- SETTINGS VIEW -->
     <section id="view-settings" class="view">
-      <header class="app-header"><div><div class="app-title" style="font-size:24px;">تنظیمات پلان</div></div></header>
-      
-      <div class="settings-card">
-        <h4>ظاهر سیستم (Theme)</h4>
-        <p>سوئیچ یکپارچه حالت نمایش ظاهری.</p>
-        <div class="theme-switch-row">
-          <span>حالت تاریک و روشن</span>
-          <button class="theme-toggle-btn" id="themeToggleBtn">
-            <span id="themeIcon">🌙</span> تغییر تم
-          </button>
-        </div>
-      </div>
+      <header class="app-header"><div><div class="app-title" style="font-size:24px;">تنظیمات پالس</div></div></header>
 
       <div class="settings-card"><h4>وضعیت مدار</h4><p id="statusText">سیستم در پایداری کامل به سر می‌برد.</p></div>
       <div class="settings-card">
@@ -811,106 +862,70 @@
       </div>
     </section>
 
-    <!-- RECOVERY / BODY MAP VIEW -->
-    <section id="view-recovery" class="view">
-      <header class="app-header"><div><div class="app-title" style="font-size:24px;">نقشه بدن</div></div></header>
+    <!-- ROADMAP VIEW -->
+    <section id="view-roadmap" class="view">
+      <header class="app-header"><div><div class="app-title" style="font-size:24px;">نقشه مسیر</div></div></header>
 
-      <div class="rec-stats">
-        <div class="rec-stat"><b id="recDaysSince">۰</b><span>روز از آخرین تمرین</span></div>
-        <div class="rec-stat"><b id="recFreshGroups">۵</b><span>گروه عضلانی آماده</span></div>
+      <div class="rm-pills-wrap">
+        <div class="rm-pills">
+          <button class="rm-pill active" data-rmpage="rm-page-1">مسیر مهندسی</button>
+          <button class="rm-pill" data-rmpage="rm-page-2">مسیر درآمد</button>
+        </div>
       </div>
 
-      <div class="rec-stage" id="recStage">
-        <div class="rec-body-wrap">
-          <svg viewBox="0 0 220 480" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="recMuscleBase" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#8b96a6"/>
-                <stop offset="55%" stop-color="#5c6879"/>
-                <stop offset="100%" stop-color="#3a4453"/>
-              </linearGradient>
-              <linearGradient id="recMuscleActive" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#fca5a5"/>
-                <stop offset="55%" stop-color="#ef4444"/>
-                <stop offset="100%" stop-color="#b91c1c"/>
-              </linearGradient>
-            </defs>
-
-            <!-- head -->
-            <path class="rec-solid" d="M110,10 C126,10 137,23 137,40 C137,55 130,66 110,66 C90,66 83,55 83,40 C83,23 94,10 110,10 Z"/>
-            <!-- neck -->
-            <path class="rec-solid" d="M97,58 L123,58 L126,76 C115,82 105,82 94,76 Z"/>
-
-            <!-- traps / shoulders -->
-            <path class="rec-muscle" data-m="shoulders" d="M94,76 C74,72 56,82 48,104 C44,118 50,130 62,128 C74,126 82,110 88,96 C90,90 92,82 94,76 Z"/>
-            <path class="rec-muscle" data-m="shoulders" d="M126,76 C146,72 164,82 172,104 C176,118 170,130 158,128 C146,126 138,110 132,96 C130,90 128,82 126,76 Z"/>
-
-            <!-- chest -->
-            <path class="rec-muscle" data-m="chest" d="M92,90 C82,86 72,92 70,108 C68,126 76,144 92,150 C100,153 106,150 108,144 L108,94 C103,90 97,88 92,90 Z"/>
-            <path class="rec-muscle" data-m="chest" d="M128,90 C138,86 148,92 150,108 C152,126 144,144 128,150 C120,153 114,150 112,144 L112,94 C117,90 123,88 128,90 Z"/>
-
-            <!-- biceps -->
-            <path class="rec-muscle" data-m="biceps" d="M46,106 C38,124 34,148 38,172 C40,180 52,182 58,177 C56,152 58,126 64,108 C58,104 51,103 46,106 Z"/>
-            <path class="rec-muscle" data-m="biceps" d="M174,106 C182,124 186,148 182,172 C180,180 168,182 162,177 C164,152 162,126 156,108 C162,104 169,103 174,106 Z"/>
-
-            <!-- forearms -->
-            <path class="rec-muscle" data-m="forearms" d="M37,176 C31,198 29,220 33,240 C35,246 47,247 51,241 C49,218 51,196 57,178 C51,174 43,173 37,176 Z"/>
-            <path class="rec-muscle" data-m="forearms" d="M183,176 C189,198 191,220 187,240 C185,246 173,247 169,241 C171,218 169,196 163,178 C169,174 177,173 183,176 Z"/>
-
-            <!-- hands -->
-            <path class="rec-solid" d="M31,242 C26,250 25,262 30,270 C36,275 46,273 49,265 C51,257 50,248 46,242 Z"/>
-            <path class="rec-solid" d="M189,242 C194,250 195,262 190,270 C184,275 174,273 171,265 C169,257 170,248 174,242 Z"/>
-
-            <!-- abs -->
-            <path class="rec-muscle" data-m="abs" d="M90,152 C100,157 120,157 130,152 L128,214 C120,222 100,222 92,214 Z"/>
-            <g stroke="rgba(0,0,0,.3)" stroke-width="1.4" fill="none">
-              <line x1="110" y1="155" x2="110" y2="216"/>
-              <line x1="93" y1="170" x2="127" y2="170"/>
-              <line x1="93" y1="188" x2="127" y2="188"/>
-              <line x1="94" y1="204" x2="126" y2="204"/>
-            </g>
-
-            <!-- quads -->
-            <path class="rec-muscle" data-m="quads" d="M88,222 C76,254 72,292 78,326 C82,336 104,338 110,328 C108,290 106,254 108,222 Z"/>
-            <path class="rec-muscle" data-m="quads" d="M132,222 C144,254 148,292 142,326 C138,336 116,338 110,328 C112,290 114,254 112,222 Z"/>
-
-            <!-- calves -->
-            <path class="rec-muscle" data-m="calves" d="M80,332 C74,358 74,388 80,412 C84,420 98,420 102,412 C100,388 100,360 104,332 Z"/>
-            <path class="rec-muscle" data-m="calves" d="M140,332 C146,358 146,388 140,412 C136,420 122,420 118,412 C120,388 120,360 116,332 Z"/>
-
-            <!-- feet -->
-            <path class="rec-solid" d="M74,414 C70,424 72,434 82,436 C94,438 104,434 104,424 L102,414 Z"/>
-            <path class="rec-solid" d="M146,414 C150,424 148,434 138,436 C126,438 116,434 116,424 L118,414 Z"/>
-          </svg>
+      <div class="rm-page active" id="rm-page-1">
+        <div class="rm-hero">
+          <h2 id="rmTitle1"></h2>
+          <p id="rmSub1"></p>
         </div>
-
-        <div class="rec-panel" id="recPanel">
-          <div class="rec-close" id="recClose">✕</div>
-          <h3 id="recName">—</h3>
-          <div class="rec-sub" id="recLastTrained">—</div>
-          <div class="rec-row">
-            <div class="rec-label">زمان ریکاوری</div>
-            <div class="rec-val" id="recRecovery">—</div>
-          </div>
-          <div class="rec-row">
-            <div class="rec-label">حرکات ترند</div>
-            <ul class="rec-ex-list" id="recExercises"></ul>
-          </div>
+        <div class="rm-progress-wrap">
+          <div class="rm-progress-bar"><div class="rm-progress-fill" id="rmBarFill1"></div></div>
+          <div class="rm-progress-label" id="rmBarLabel1">۰٪ از زنجیره طی‌شده</div>
         </div>
+        <div class="rm-chain" id="rmRoute1"></div>
+        <div class="rm-stages" id="rmStages1"></div>
 
-        <div class="rec-reset" id="recReset">↻</div>
+        <div class="rm-quote">
+          <p>«۶ تا ۱۲ ماه تا مهندس هوش مصنوعی قابل رقابت. نه ۲ ماه، نه ۳ سال.»</p>
+          <span>در صورت ۳ تا ۴ ساعت کار واقعی و مداوم در روز</span>
+        </div>
       </div>
 
-      <div class="rec-hint" id="recHint">روی هر عضله بزن تا زمان ریکاوری و حرکات پیشنهادی رو ببینی</div>
+      <div class="rm-page" id="rm-page-2">
+        <div class="rm-hero">
+          <h2 id="rmTitle2"></h2>
+          <p id="rmSub2"></p>
+        </div>
+        <div class="rm-progress-wrap">
+          <div class="rm-progress-bar"><div class="rm-progress-fill" id="rmBarFill2"></div></div>
+          <div class="rm-progress-label" id="rmBarLabel2">۰٪ از زنجیره طی‌شده</div>
+        </div>
+        <div class="rm-chain" id="rmRoute2"></div>
+        <div class="rm-stages" id="rmPriority2"></div>
+
+        <div class="rm-section-title">چیزی که فعلاً وقتت رو نمی‌گیره</div>
+        <div class="rm-tags" id="rmAvoidTags"></div>
+
+        <div class="rm-stages" id="rmStages2" style="margin-top:20px;"></div>
+        <div class="rm-stages" id="rmClientTypes"></div>
+
+        <div class="rm-section-title">خط زمانی واقع‌بینانه‌ی درآمد</div>
+        <div class="rm-stats" id="rmTimeline"></div>
+
+        <div class="rm-quote">
+          <p>«بزرگ‌ترین گلوگاه تو فنی نیست؛ اینه که هنوز وارد بازار نشدی.»</p>
+        <span>اولین پول، نصف ابهام‌های ذهن رو خودش حل می‌کنه</span>
+      </div>
+      </div>
     </section>
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-view="home"><span>خانه</span></button>
-    <button class="nav-btn" data-view="weekly"><span>روتین</span></button>
-    <button class="nav-btn" data-view="progress"><span>پیشرفت</span></button>
-    <button class="nav-btn" data-view="settings"><span>تنظیمات</span></button>
-    <button class="nav-btn" data-view="recovery"><span>بدن</span></button>
+    <button class="nav-btn active" data-view="home"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg></button>
+    <button class="nav-btn" data-view="weekly"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M8 17h2M14 14h2M14 17h2"/></svg></button>
+    <button class="nav-btn" data-view="progress"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></button>
+    <button class="nav-btn" data-view="roadmap"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5-2V4l5 2 6-2 5 2v14l-5-2-6 2z"/><path d="M9 6v14M15 4v14"/></svg></button>
+    <button class="nav-btn" data-view="settings"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82A1.65 1.65 0 0 0 3 13.09H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 8a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 3.6a1.65 1.65 0 0 0 1-1.51V2a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 8c.13.31.32.6.56.85.24.25.53.44.85.56H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </nav>
 </div>
 
@@ -937,7 +952,7 @@
 <div id="metricModal">
   <div class="metric-box">
     <h3 id="metricModalTitle">جزئیات شاخص</h3>
-    <p id="metricModalDesc">دلایل و فرمول محاسبه این عدد در سیستم پلان.</p>
+    <p id="metricModalDesc">دلایل و فرمول محاسبه این عدد در سیستم پالس.</p>
     <div class="metric-reason-list" id="metricReasonList"></div>
     <button class="btn btn-primary" onclick="closeMetricModal()" style="margin-top:0;">متوجه شدم</button>
   </div>
@@ -1049,7 +1064,7 @@ function pad2(n){ return String(n).padStart(2,'0'); }
 function isoDate(gy,gm,gd){ return gy+'-'+pad2(gm)+'-'+pad2(gd); }
 
 const STORAGE_KEY = 'plan-time-v7';
-let memoryStorage = { daysUsed: 1, demoOffset: 0, completedByDate: {}, tasks: [], routineTasks: [], scratchpad: '', theme: 'dark' };
+let memoryStorage = { daysUsed: 1, demoOffset: 0, completedByDate: {}, tasks: [], routineTasks: [], scratchpad: '', roadmapChecks: {} };
 
 function loadState() {
   try {
@@ -1057,12 +1072,12 @@ function loadState() {
       const data = localStorage.getItem(STORAGE_KEY);
       if(data) {
         memoryStorage = JSON.parse(data);
+        if(!memoryStorage.roadmapChecks) memoryStorage.roadmapChecks = {};
+        if(!memoryStorage.completedByDate) memoryStorage.completedByDate = {};
+        if(!memoryStorage.tasks) memoryStorage.tasks = [];
+        if(!memoryStorage.routineTasks) memoryStorage.routineTasks = [];
         if(memoryStorage.scratchpad) {
           document.getElementById('scratchpadInput').value = memoryStorage.scratchpad;
-        }
-        if(memoryStorage.theme === 'light') {
-          document.body.classList.add('light-mode');
-          document.getElementById('themeIcon').textContent = '☀️';
         }
       }
     }
@@ -1079,15 +1094,6 @@ function saveState() {
 }
 
 document.getElementById('scratchpadInput').addEventListener('input', saveState);
-
-/* Theme Toggle with Moon & Sun */
-document.getElementById('themeToggleBtn').addEventListener('click', () => {
-  document.body.classList.toggle('light-mode');
-  const isLight = document.body.classList.contains('light-mode');
-  memoryStorage.theme = isLight ? 'light' : 'dark';
-  document.getElementById('themeIcon').textContent = isLight ? '☀️' : '🌙';
-  saveState();
-});
 
 function effectiveDay(){ return Math.max(1, memoryStorage.daysUsed + (memoryStorage.demoOffset || 0)); }
 function getJalaliDayOfWeek(d) { return (d.getDay() + 1) % 7; } // 0=Sat
@@ -1131,7 +1137,6 @@ function renderHome() {
 
   const active = memoryStorage.tasks.filter(t => !t.done);
   const done = memoryStorage.tasks.filter(t => t.done);
-  document.getElementById('streakText').textContent = 'سیکل فعال: ' + faNum(effectiveDay()) + ' روز';
 
   let html = '';
   if(active.length) {
@@ -1768,7 +1773,8 @@ document.getElementById('btnExport').addEventListener('click', () => {
 let focusInterval = null;
 let focusSecondsLeft = 25 * 60;
 
-document.getElementById('startFocusBtn').addEventListener('click', () => {
+const startFocusBtnEl = document.getElementById('startFocusBtn');
+if(startFocusBtnEl) startFocusBtnEl.addEventListener('click', () => {
   const activeTasks = memoryStorage.tasks.filter(t => !t.done);
   if(activeTasks.length > 0) {
     document.getElementById('focusTargetTitle').textContent = `هدف: ${activeTasks[0].title}`;
@@ -1825,11 +1831,12 @@ document.getElementById('btnNextDay').addEventListener('click', () => {
 document.getElementById('btnReset').addEventListener('click', () => {
   if(confirm('تمام اطلاعات حافظه فرمت شوند؟')) {
     try { if (typeof localStorage !== 'undefined') localStorage.removeItem(STORAGE_KEY); } catch(e){}
-    memoryStorage = { daysUsed: 1, demoOffset: 0, completedByDate: {}, tasks: [], routineTasks: [], scratchpad: '', theme: 'dark' };
+    memoryStorage = { daysUsed: 1, demoOffset: 0, completedByDate: {}, tasks: [], routineTasks: [], scratchpad: '', roadmapChecks: {} };
     document.getElementById('scratchpadInput').value = '';
     renderHome();
     renderWeekly();
     renderProgress();
+    renderRoadmap();
   }
 });
 
@@ -1841,55 +1848,348 @@ function updateHeaderDateAndClock(){
   const [jy,jm,jd] = toJalali(d.getFullYear(), d.getMonth()+1, d.getDate());
   const dayName = PDAYS[(d.getDay() + 1) % 7];
   document.getElementById('currentDateHeader').textContent = `${dayName}، ${faNum(jd)} ${PMONTHS[jm-1]}`;
-
-  const hh = d.getHours();
-  let greet = 'شب بخیر';
-  if(hh >= 5 && hh < 12) greet = 'صبح بخیر';
-  else if(hh >= 12 && hh < 17) greet = 'ظهر بخیر';
-  else if(hh >= 17 && hh < 21) greet = 'عصر بخیر';
-  const greetEl = document.getElementById('heroGreeting');
-  if(greetEl) greetEl.textContent = `${greet}، Mikaeel`;
 }
 
-/* ===== Recovery / Body Map ===== */
-const recData = {
-  shoulders:{ name:'شونه', recovery:'۴۸–۷۲ ساعت', last:2, ex:['پرس سرشانه هالتر','نشر جانب دمبل','فیس پول کابل'] },
-  chest:{ name:'سینه', recovery:'۴۸–۷۲ ساعت', last:1, ex:['پرس سینه هالتر','پرس بالاسینه دمبل','قفسه سینه کراس‌اُور'] },
-  biceps:{ name:'جلوبازو', recovery:'۲۴–۴۸ ساعت', last:3, ex:['جلوبازو هالتر','چکشی دمبل','کانسنتریشن کرل'] },
-  forearms:{ name:'ساعد', recovery:'۲۴–۳۶ ساعت', last:0, ex:['مچ هالتر','گرفتن دمبل استاتیک','فارمر واک'] },
-  abs:{ name:'شکم', recovery:'۲۴ ساعت', last:1, ex:['کرانچ کابل','پلانک','رول اوت غلطک'] },
-  quads:{ name:'جلوپا', recovery:'۷۲–۹۶ ساعت', last:4, ex:['اسکوات هالتر','پرس پا','لانج دمبل'] },
-  calves:{ name:'ساق پا', recovery:'۲۴–۴۸ ساعت', last:2, ex:['ساق پا ایستاده','ساق پا نشسته','پرش جفت'] },
+/* ===== Roadmap ===== */
+const rmCols4 = "1.3fr 0.7fr 1.2fr 1.1fr";
+const rmHead4 = ["موضوع","زمان","کاربرد","پروژه‌ی تمرینی"];
+
+const rmRoute1 = ["HTML/CSS","Python","API + JSON + Git","JavaScript","Backend + DB","Deploy + امنیت","Automation","AI APIs","RAG","Agents","AI Engineer"];
+const rmRoute2 = ["هفته ۱ — زیرساخت","هفته ۲ — JavaScript","هفته ۳ — تعامل و API","هفته ۴ — سه پروژه","هفته ۵ — بازاریابی"];
+
+const rmStagesPage1 = [
+  { title:"پایه‌های برنامه‌نویسی", icon:"brackets", meta:"زبان مشترک بین تو و ماشین", cols:rmCols4, head:rmHead4, rows:[
+    ["Variables","۱ روز","ذخیره‌ی اطلاعات","ماشین‌حساب"],
+    ["Conditions","۱ روز","تصمیم‌گیری","سیستم نمره‌دهی"],
+    ["Loops","۲ روز","تکرار عملیات","شمارنده"],
+    ["Functions","۲ روز","تقسیم منطق برنامه","ماشین‌حساب حرفه‌ای"],
+    ["Objects","۳ روز","ذخیره‌ی داده‌های پیچیده","مدیریت کاربر"],
+    ["Lists / Arrays","۲ روز","نگهداری لیست داده‌ها","لیست کارها"],
+    ["Error Handling","۲ روز","مدیریت خطا","فرم ثبت‌نام"],
+    ["File Handling","۲ روز","ذخیره در فایل","دفترچه یادداشت"]
+  ]},
+  { title:"Python", icon:"terminal", meta:"جایی که Python واقعاً کاربردی می‌شه", cols:rmCols4, head:rmHead4, rows:[
+    ["Syntax","۳ روز","نوشتن کد","تمرین پایه"],
+    ["Functions","۲ روز","ماژولار کردن کد","ماشین‌حساب"],
+    ["Modules","۲ روز","استفاده از کتابخانه‌ها","ابزار آب‌وهوا"],
+    ["Requests","۳ روز","ارتباط با API","ربات قیمت ارز"],
+    ["JSON","۲ روز","انتقال و پردازش داده","ربات تلگرام"],
+    ["OOP","۵ روز","ساخت پروژه‌های بزرگ","مدیریت کاربران"],
+    ["Async","۳ روز","افزایش سرعت اجرا","چند API هم‌زمان"]
+  ]},
+  { title:"ساخت سایت — Frontend", icon:"layout", meta:"از طراح ساکن، به سازنده‌ی زنده", cols:rmCols4, head:rmHead4, rows:[
+    ["HTML","بلدی","ساختار صفحه","Landing Page"],
+    ["CSS","بلدی","ظاهر و چیدمان","Landing Page"],
+    ["Responsive Design","بلدی","نمایش درست در موبایل","Landing Page"],
+    ["JavaScript","۳ هفته","تعامل و منطق صفحه","ToDo App"],
+    ["DOM","۳ روز","تغییر عناصر صفحه","ماشین‌حساب"],
+    ["Fetch API","۳ روز","ارتباط با سرور","Weather App"],
+    ["Forms","۲ روز","دریافت اطلاعات کاربر","فرم تماس"],
+    ["Local Storage","۲ روز","ذخیره‌ی اطلاعات در مرورگر","یادداشت روزانه"]
+  ]},
+  { title:"Backend", icon:"server", meta:"مغز پنهان پشت هر سایت", cols:rmCols4, head:rmHead4, rows:[
+    ["Server","۲ روز","پردازش درخواست‌ها","API ساده"],
+    ["Routing","۲ روز","مدیریت مسیرها","وبلاگ"],
+    ["REST API","۴ روز","ارتباط Front و Back","Todo API"],
+    ["Authentication","۵ روز","ورود امن کاربر","پنل کاربری"],
+    ["JWT","۲ روز","امنیت نشست کاربر","پنل کاربری"],
+    ["CRUD","۴ روز","مدیریت کامل داده‌ها","وبلاگ"],
+    ["Error Handling","۲ روز","جلوگیری از خرابی سیستم","همه‌ی پروژه‌ها"],
+    ["Unit Testing","۲ روز","اطمینان از درستی کد","تست پایه‌ی یک API"]
+  ]},
+  { title:"Database", icon:"database", meta:"جایی که داده‌ها معنا پیدا می‌کنن", cols:rmCols4, head:rmHead4, rows:[
+    ["SQL Basics","۵ روز","ذخیره‌سازی ساخت‌یافته","فروشگاه"],
+    ["Tables","۱ روز","طراحی ساختار داده","کاربران"],
+    ["Queries","۴ روز","جست‌وجو و فیلتر داده","داشبورد"],
+    ["Relations","۴ روز","ارتباط بین جدول‌ها","فروشگاه"],
+    ["PostgreSQL","۱ هفته","دیتابیس در محیط واقعی","SaaS"],
+    ["Migrations","۲ روز","تغییر امن ساختار دیتابیس","بروزرسانی فروشگاه"]
+  ]},
+  { title:"Git & Version Control", icon:"git", meta:"حافظه‌ی تاریخی هر پروژه", cols:rmCols4, head:rmHead4, rows:[
+    ["Clone","۱ ساعت","دریافت نسخه‌ی پروژه","GitHub"],
+    ["Commit","۱ روز","ثبت تغییرات","GitHub"],
+    ["Push","۱ ساعت","ارسال تغییرات به سرور","GitHub"],
+    ["Branch","۲ روز","موازی‌کاری روی نسخه‌ها","پروژه‌ی تیمی"],
+    ["Merge","۲ روز","ترکیب نسخه‌های مختلف","پروژه‌ی تیمی"]
+  ]},
+  { title:"Deploy", icon:"rocket", meta:"لحظه‌ای که پروژه زنده می‌شه", cols:rmCols4, head:rmHead4, rows:[
+    ["Domains","۱ روز","آدرس‌دهی به سایت","Portfolio"],
+    ["DNS","۱ روز","اتصال دامنه به سرور","Portfolio"],
+    ["Vercel","۲ روز","انتشار سریع پروژه","Portfolio"],
+    ["Netlify","۱ روز","انتشار جایگزین","Portfolio"],
+    ["VPS Basics","۳ روز","مدیریت سرور واقعی","SaaS"]
+  ]},
+  { title:"زیرساخت و امنیت", icon:"shield", meta:"جایی که پروژه‌ی آماتور، محصول واقعی می‌شه", cols:rmCols4, head:rmHead4, rows:[
+    ["Environment Variables","۱ روز","مخفی نگه‌داشتن کلیدها و رمزها","هر پروژه‌ای با API"],
+    ["Rate Limiting","۲ روز","جلوگیری از سوءاستفاده از API","AI Bot"],
+    ["Logging & Monitoring","۲ روز","دیدن خطا قبل از مشتری","داشبورد خطا"],
+    ["Docker Basics","۳ روز","یکسان‌سازی محیط اجرا","بسته‌بندی یک API"],
+    ["CI/CD Basics","۲ روز","اتوماسیون تست و انتشار","GitHub Actions ساده"]
+  ]},
+  { title:"Automation Engineer", icon:"gear", meta:"جایی که ابزارها به هم وصل می‌شن", cols:rmCols4, head:rmHead4, rows:[
+    ["APIs","بلدی","اتصال سرویس‌ها به هم","Telegram Bot"],
+    ["Webhooks","۲ روز","واکنش لحظه‌ای به رویدادها","فرم تماس"],
+    ["JSON","بلدی","زبان مشترک داده‌ها","همه‌جا"],
+    ["n8n","بلدی","طراحی گردش‌کار خودکار","CRM"],
+    ["Google APIs","۳ روز","اتصال به Sheets و Gmail","سیستم گزارش‌گیری"],
+    ["AI APIs","۴ روز","اتصال GPT / Claude به گردش‌کار","AI Bot"],
+    ["Workflow Design","۱ هفته","طراحی منطق اتوماسیون","CRM"]
+  ]},
+  { title:"AI Engineer", icon:"brain", meta:"جایی که مهندسی واقعی شروع می‌شه", cols:rmCols4, head:rmHead4, rows:[
+    ["Tokens","۱ روز","درک هزینه و حافظه‌ی مدل","Chatbot"],
+    ["Context Window","۱ روز","مدیریت حافظه‌ی مدل","Chatbot"],
+    ["Prompt Engineering","۱ هفته","کنترل دقیق رفتار مدل","Agent"],
+    ["Function Calling","۳ روز","خروجی ساخت‌یافته JSON","AI Agent"],
+    ["Embeddings","۳ روز","جست‌وجوی معنایی","RAG"],
+    ["Vector DB","۱ هفته","حافظه‌ی بلندمدت مدل","RAG"],
+    ["RAG","۲ هفته","دانش اختصاصی برای مدل","PDF Chat"],
+    ["LangGraph","۲ هفته","ساخت Agent چندمرحله‌ای","Research Agent"],
+    ["Evaluation","۳ روز","سنجش دقت و کیفیت خروجی","تست خودکار Agent"],
+    ["LLMOps","۲ هفته","مقیاس‌دهی به سیستم","SaaS AI"]
+  ]},
+  { title:"مهارت‌های نادیده‌گرفته‌شده", icon:"users", meta:"چیزهایی که تقریباً همه فراموش می‌کنن", cols:"1.6fr 1fr", head:["مهارت","اهمیت"], rows:[
+    ["English","بسیار زیاد"],["Problem Solving","بسیار زیاد"],["Debugging","بسیار زیاد"],
+    ["Reading Documentation","بسیار زیاد"],["System Design","فوق‌العاده زیاد"],["Communication","زیاد"],
+    ["Freelancing","زیاد"],["Sales","زیاد"],["Client Management","زیاد"],["Portfolio Storytelling","زیاد"]
+  ]}
+];
+
+const rmPriorityPage2 = { title:"اولویت واقعی برای درآمد", icon:"target", meta:"نه اولویت یادگیری — اولویت پول",
+  cols:"1.4fr 1fr 2fr", head:["موضوع","زمان تا آماده‌شدن","چرا"], rows:[
+    ["HTML / CSS","همین الان","پایه‌ی هر سفارش کوچک"],
+    ["Vibe Coding","همین الان","ساخت سریع نمونه‌کار"],
+    ["GitHub","۲ تا ۳ روز","نگهداری و نمایش کد"],
+    ["Deploy","۲ تا ۳ روز","دیده‌شدن آنلاین"],
+    ["JavaScript پایه","۲ تا ۳ هفته","تعامل واقعی در سایت"],
+    ["Forms + APIs","۱ هفته","اتصال به سرویس‌های واقعی"],
+    ["Freelancing","همزمان با همه","بدون این، بقیه فقط تمرینه"]
+  ]};
+
+const rmAvoidList = ["LangGraph","RAG","Vector DB","LLMOps","Docker عمیق","System Design حرفه‌ای","SQL حرفه‌ای","Machine Learning","Fine-Tuning"];
+
+const rmStagesPage2 = [
+  { title:"هفته اول — زیرساخت", icon:"cloud", meta:"قبل از هرچیزی، محل نگهداری کارت رو بساز", cols:rmCols4, head:rmHead4, rows:[
+    ["GitHub (Repo, Commit, Push)","۱ روز","آماده‌سازی محل نگهداری کد","GitHub"],
+    ["Deploy (Vercel)","۱ روز","آنلاین کردن اولین صفحه","اولین Deploy"],
+    ["Domain","آشنایی ۱ روز","فهم اتصال دامنه به سایت","Portfolio"]
+  ]},
+  { title:"هفته دوم — JavaScript", icon:"brackets", meta:"فقط چیزی که واقعاً لازمه", cols:rmCols4, head:rmHead4, rows:[
+    ["مبانی متغیر و شرط","۱ روز","پایه‌ی منطق برنامه","تمرین کوتاه"],
+    ["حلقه‌ها و توابع","۲ روز","تکرار و تقسیم منطق","ماشین‌حساب ساده"],
+    ["آرایه‌ها و آبجکت‌ها","۲ روز","مدیریت داده‌های واقعی","لیست کارها"]
+  ]},
+  { title:"هفته سوم — تعامل با صفحه", icon:"layout", meta:"جایی که سایت زنده می‌شه", cols:rmCols4, head:rmHead4, rows:[
+    ["DOM (دکمه، فرم، Input، Event)","۳ روز","واکنش صفحه به کاربر","فرم تعاملی"],
+    ["Fetch API (GET / POST)","۳ روز","گرفتن و ارسال داده","Weather App کوچک"]
+  ]},
+  { title:"هفته چهارم — سه پروژه‌ی نمایشی", icon:"briefcase", meta:"از یادگیری به نمونه‌کار قابل فروش", cols:rmCols4, head:rmHead4, rows:[
+    ["Portfolio Website","۲ روز","معرفی خودت به مشتری","Portfolio"],
+    ["Business Website","۲ روز","نمونه‌کار برای مشتری واقعی","Business Site"],
+    ["AI Landing Page","۳ روز","نشان‌دادن مهارت ترکیبی","AI Landing Page"],
+    ["Deploy همه‌ی پروژه‌ها","۱ روز","دیده‌شدن آنلاین","لینک‌های زنده"]
+  ]},
+  { title:"هفته پنجم — بازاریابی و اولین مشتری", icon:"megaphone", meta:"اینجاست که پروژه به درآمد تبدیل می‌شه", cols:rmCols4, head:rmHead4, rows:[
+    ["Proposal Writing","۲ روز","جلب اعتماد در چند خط","پیشنهاد برای یک پروژه‌ی واقعی"],
+    ["Pricing First Gigs","۱ روز","قیمت‌گذاری منصفانه","جدول قیمت شخصی"],
+    ["Where to Find Clients","۲ روز","شناخت پلتفرم‌ها و گروه‌ها","Upwork / گروه‌های فریلنسری"],
+    ["Contracts & Invoices","۱ روز","مستندسازی توافق و دریافت پول","قالب فاکتور و توافق‌نامه"]
+  ]}
+];
+
+const rmClientTypes = { title:"چیزی که مشتری واقعی می‌خواد", icon:"users", meta:"نه چیزی که تو دوست داری بسازی",
+  cols:"1.3fr 2fr", head:["نوع پروژه","چیزی که لازم داره"], rows:[
+    ["Landing Page","HTML، CSS، Responsive"],
+    ["Portfolio Website","HTML، CSS، کمی JS"],
+    ["Business Website","HTML، CSS، فرم تماس"],
+    ["Bug Fix","HTML، CSS، JS"],
+    ["AI Integration","فرم + API + ChatGPT API"],
+    ["SEO پایه","متادیتا، عنوان و توضیح صفحه، سرعت بارگذاری"]
+  ]};
+
+const rmTimeline = [
+  ["۳۰ روز","اولین پروژه‌ی ۲۰ تا ۱۰۰ دلاری"],
+  ["۶۰ روز","پروژه‌های ۵۰ تا ۳۰۰ دلاری"],
+  ["۳ تا ۶ ماه","Automation، AI Integration، Chatbot"],
+  ["۶ تا ۱۲ ماه","AI Automation Specialist / AI Engineer Junior"]
+];
+
+const rmEmojis = {
+  brackets:"💻", terminal:"🐍", layout:"🎨", server:"🖥️", database:"🗄️",
+  git:"🌿", rocket:"🚀", shield:"🛡️", gear:"⚙️", brain:"🧠",
+  users:"👥", target:"🎯", cloud:"☁️", briefcase:"💼", megaphone:"📣"
 };
-let recActive = null;
-function recOpen(key){
-  recActive = key;
-  const m = recData[key];
-  document.querySelectorAll('.rec-muscle').forEach(el=>{
-    el.classList.toggle('active', el.dataset.m === key);
+
+function rmBuildIconSvg(key){
+  return rmEmojis[key] || '🎯';
+}
+
+const rmIconColors = {
+  brackets:  {glow:'rgba(124,58,237,.30)'},
+  terminal:  {glow:'rgba(22,163,74,.30)'},
+  layout:    {glow:'rgba(234,88,12,.30)'},
+  server:    {glow:'rgba(37,99,235,.30)'},
+  database:  {glow:'rgba(8,145,178,.30)'},
+  git:       {glow:'rgba(240,80,51,.30)'},
+  rocket:    {glow:'rgba(220,38,38,.30)'},
+  shield:    {glow:'rgba(5,150,105,.30)'},
+  gear:      {glow:'rgba(108,113,120,.3)'},
+  brain:     {glow:'rgba(192,38,211,.30)'},
+  users:     {glow:'rgba(37,99,235,.25)'},
+  target:    {glow:'rgba(229,52,43,.30)'},
+  cloud:     {glow:'rgba(2,132,199,.25)'},
+  briefcase: {glow:'rgba(146,100,58,.25)'},
+  megaphone: {glow:'rgba(217,119,6,.30)'}
+};
+function rmIconStyle(key){
+  const ic = rmIconColors[key] || {glow:'rgba(0,0,0,.25)'};
+  return `--ic-glow:${ic.glow};`;
+}
+
+function rmRenderChain(containerId, items){
+  const c = document.getElementById(containerId);
+  c.innerHTML = items.map((item,i) => `<span class="node">${item}</span>${i<items.length-1?'<span class="arrow">←</span>':''}`).join('');
+}
+
+let rmOpenStage = null;
+
+function rmBuildStageCard(stage, groupKey, stageIdx){
+  const stageId = `${groupKey}_${stageIdx}`;
+  const isOpen = rmOpenStage === stageId;
+  const doneCount = stage.rows.filter((r,ri) => !!memoryStorage.roadmapChecks[`${stageId}_${ri}`]).length;
+  const complete = doneCount === stage.rows.length && stage.rows.length > 0;
+
+  const rowsHtml = stage.rows.map((row, ri) => {
+    const checkKey = `${stageId}_${ri}`;
+    const done = !!memoryStorage.roadmapChecks[checkKey];
+    const topic = row[0];
+    const time = stage.cols === "1.6fr 1fr" || stage.cols === "1.3fr 2fr" ? null : row[1];
+    const metaParts = row.slice(stage.cols === "1.6fr 1fr" ? 1 : (stage.cols === "1.3fr 2fr" ? 1 : 2));
+    return `<div class="rm-row ${done?'done':''}" data-key="${checkKey}">
+      <div class="rm-check" onclick="rmToggle('${checkKey}','${groupKey}')">✓</div>
+      <div class="rm-info">
+        <div class="rm-topic ${done?'done':''}">${topic}</div>
+        ${metaParts.length ? `<div class="rm-meta">${metaParts.join(' · ')}</div>` : ''}
+      </div>
+      ${time ? `<div class="rm-time">${time}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  return `<div class="stage-card ${isOpen?'open':''}" data-stage-id="${stageId}">
+    <div class="stage-head" onclick="rmToggleStage('${stageId}')">
+      <div class="stage-icon ${complete?'complete':''}" style="${rmIconStyle(stage.icon)}">${rmBuildIconSvg(stage.icon)}</div>
+      <div class="stage-title-wrap"><h3>${stage.title}</h3><p>${stage.meta}</p></div>
+      <div class="stage-chevron">▾</div>
+    </div>
+    <div class="stage-body ${isOpen?'expanded':''}">${rowsHtml}</div>
+  </div>`;
+}
+
+function rmRenderStagesInto(containerId, stages, groupKey){
+  document.getElementById(containerId).innerHTML = stages.map((s,i) => rmBuildStageCard(s, groupKey, i)).join('');
+}
+
+window.rmToggleStage = function(stageId){
+  const wasOpen = rmOpenStage === stageId;
+  const prev = rmOpenStage;
+  rmOpenStage = wasOpen ? null : stageId;
+
+  [prev, stageId].forEach(id => {
+    if(!id) return;
+    const card = document.querySelector(`.stage-card[data-stage-id="${id}"]`);
+    if(!card) return;
+    const body = card.querySelector('.stage-body');
+    const shouldOpen = id === rmOpenStage;
+    card.classList.toggle('open', shouldOpen);
+    if(shouldOpen){
+      body.classList.add('expanded');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    } else {
+      body.style.maxHeight = '0px';
+      body.classList.remove('expanded');
+    }
   });
-  document.getElementById('recName').textContent = m.name;
-  document.getElementById('recLastTrained').textContent = `آخرین بار تمرین شده: ${faNum(m.last)} روز پیش`;
-  document.getElementById('recRecovery').textContent = m.recovery;
-  document.getElementById('recExercises').innerHTML = m.ex.map(e=>`<li>${e}</li>`).join('');
-  document.getElementById('recStage').classList.add('panel-open');
+};
+
+window.rmToggle = function(checkKey, groupKey){
+  memoryStorage.roadmapChecks[checkKey] = !memoryStorage.roadmapChecks[checkKey];
+  saveState();
+  const row = document.querySelector(`.rm-row[data-key="${checkKey}"]`);
+  if(row){
+    const done = memoryStorage.roadmapChecks[checkKey];
+    row.classList.toggle('done', done);
+    row.querySelector('.rm-topic').classList.toggle('done', done);
+    const stageId = checkKey.split('_').slice(0,-1).join('_');
+    const card = document.querySelector(`.stage-card[data-stage-id="${stageId}"]`);
+    if(card){
+      const icon = card.querySelector('.stage-icon');
+      const total = card.querySelectorAll('.rm-row').length;
+      const doneN = card.querySelectorAll('.rm-row.done').length;
+      icon.classList.toggle('complete', doneN === total && total > 0);
+      const body = card.querySelector('.stage-body');
+      if(body.classList.contains('expanded')) body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+  rmRefreshProgress(groupKey === 'p1' ? 1 : 2);
+};
+
+function rmProgressForGroup(groupNum){
+  let groups;
+  if(groupNum === 1){ groups = [{stages: rmStagesPage1, key:'p1'}]; }
+  else { groups = [{stages:[rmPriorityPage2], key:'p2pri'}, {stages: rmStagesPage2, key:'p2'}]; }
+  let total = 0, done = 0;
+  groups.forEach(g => {
+    g.stages.forEach((s, i) => {
+      total += s.rows.length;
+      s.rows.forEach((r, ri) => { if(memoryStorage.roadmapChecks[`${g.key}_${i}_${ri}`]) done++; });
+    });
+  });
+  return total ? Math.round(done/total*100) : 0;
 }
-function recClose(){
-  recActive = null;
-  document.querySelectorAll('.rec-muscle').forEach(el=>el.classList.remove('active'));
-  document.getElementById('recStage').classList.remove('panel-open');
+
+function rmRefreshProgress(groupNum){
+  const pct = rmProgressForGroup(groupNum);
+  const fill = document.getElementById('rmBarFill'+groupNum);
+  const label = document.getElementById('rmBarLabel'+groupNum);
+  if(fill) fill.style.width = pct + '%';
+  if(label) label.textContent = faNum(pct) + '٪ از زنجیره طی‌شده';
 }
-document.querySelectorAll('.rec-muscle').forEach(el=>{
-  el.addEventListener('click', ()=> recOpen(el.dataset.m));
+
+document.querySelectorAll('.rm-pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.rm-pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    document.querySelectorAll('.rm-page').forEach(pg => pg.classList.remove('active'));
+    document.getElementById(p.dataset.rmpage).classList.add('active');
+  });
 });
-document.getElementById('recClose').addEventListener('click', recClose);
-document.getElementById('recReset').addEventListener('click', recClose);
+
+function renderRoadmap(){
+  document.getElementById('rmTitle1').textContent = 'مهندس هوش مصنوعی شدن یک تصمیم نیست؛ یک زنجیره از تعهدهاست.';
+  document.getElementById('rmSub1').textContent = 'هر مرحله‌ی این سند یک حلقه از این زنجیره‌ست. رد کردن یک حلقه بدون تسلط، یعنی ضعیف‌کردن کل مسیر.';
+  document.getElementById('rmTitle2').textContent = 'قبل از اثبات مهندس‌بودن، باید ثابت کنی می‌تونی بفروشی.';
+  document.getElementById('rmSub2').textContent = 'این نسخه، ساده‌شده نیست؛ اولویت‌بندی‌شده‌ست. هرچیزی که این‌جا نیومده، فعلاً بی‌ربطه.';
+
+  rmRenderChain('rmRoute1', rmRoute1);
+  rmRenderChain('rmRoute2', rmRoute2);
+  rmRenderStagesInto('rmStages1', rmStagesPage1, 'p1');
+  rmRenderStagesInto('rmPriority2', [rmPriorityPage2], 'p2pri');
+  rmRenderStagesInto('rmStages2', rmStagesPage2, 'p2');
+  rmRenderStagesInto('rmClientTypes', [rmClientTypes], 'p2ct');
+
+  document.getElementById('rmAvoidTags').innerHTML = rmAvoidList.map(t => `<span class="rm-tag">${t}</span>`).join('');
+  document.getElementById('rmTimeline').innerHTML = rmTimeline.map(t =>
+    `<div class="rm-stat-box"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+  rmRefreshProgress(1);
+  rmRefreshProgress(2);
+}
 
 loadState();
 buildTimeSelects();
 renderHome();
 renderWeekly();
 renderProgress();
+renderRoadmap();
 updateHeaderDateAndClock();
 setInterval(updateHeaderDateAndClock, 30000);
 </script>
