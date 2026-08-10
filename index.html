@@ -270,11 +270,23 @@
   .okr-box h3 { margin: 0 0 16px; font-size: 18px; color: var(--text-main); }
   .okr-field { margin-bottom: 12px; }
   .okr-field label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; }
-  .okr-field input {
+  .okr-field input, .okr-field select {
     width: 100%; background: var(--bg-card); border: 1px solid var(--glass-border);
     padding: 10px 12px; border-radius: 14px; color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;
   }
   .okr-actions { display: flex; gap: 8px; margin-top: 20px; }
+
+  .modal-overlay-full {
+    position: fixed; inset: 0; z-index: 999; display: none; align-items: center; justify-content: center;
+    background: rgba(3, 4, 7, 0.85); backdrop-filter: blur(20px); padding: 20px;
+  }
+  .modal-overlay-full.open{ display:flex; }
+  .modal-sheet-full {
+    width: 100%; max-width: 380px; background: var(--ink); border: 1px solid var(--glass-border);
+    border-radius: 28px; padding: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.4); max-height:80vh; overflow-y:auto;
+    animation: popIn 0.3s var(--spring);
+  }
+  .modal-sheet-full h3 { margin: 0 0 16px; font-size: 18px; color: var(--text-main); }
 
   /* Tasks */
   .section-label{font-size:12px; font-weight:800; color:var(--text-muted); margin:24px 22px 12px; display:flex; align-items:center; gap:8px;}
@@ -366,8 +378,8 @@
     border-radius:14px; padding:9px 12px; position:relative; overflow:hidden;
     transition:background .25s ease, border-color .25s ease;
   }
-  .day-box-task.done{ background:rgba(34,197,94,.16); border-color:rgba(34,197,94,.45); }
-  .day-box-task.done::before{ content:""; position:absolute; top:0; bottom:0; right:0; width:4px; background:#22C55E; }
+  .day-box-task.done{ background:rgba(255,255,255,.14); border-color:rgba(34,197,94,.3); }
+  .day-box-task.done::before{ content:""; position:absolute; top:0; bottom:0; right:0; width:6px; background:linear-gradient(180deg,#4ADE80,#16A34A); border-radius:0 14px 14px 0; }
   .day-box-task .dbt-title{ font-size:12.5px; font-weight:700; color:var(--text-main); flex:1; }
   .day-box-task .dbt-title.done{ text-decoration:line-through; color:#15803D; }
   .day-box-task .dbt-time{ font-size:10.5px; color:var(--text-muted); font-weight:600; background:rgba(255,255,255,.15); padding:3px 9px; border-radius:8px; }
@@ -541,6 +553,13 @@
     background:var(--bg-card); border:1px solid var(--glass-border); border-radius:22px; padding:16px;
     backdrop-filter:blur(24px);
   }
+  .stage-card[data-goal-id]{
+    border:1px solid transparent;
+    background:
+      linear-gradient(160deg, rgba(37,55,69,.55), rgba(17,33,45,.6)) padding-box,
+      linear-gradient(140deg, var(--metal-1), var(--metal-3) 45%, var(--metal-2) 100%) border-box;
+    box-shadow: 0 6px 18px rgba(0,0,0,.28), 0 0 10px rgba(216,219,223,.10);
+  }
   .stage-head{ display:flex; align-items:center; gap:12px; cursor:pointer; }
   .stage-icon{
     width:38px; height:38px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
@@ -589,6 +608,93 @@
   .rm-quote{ margin:26px 22px 0; padding:16px 18px; border-radius:18px; background:rgba(255,255,255,.08); border-right:3px solid var(--metal-1); }
   .rm-quote p{ font-size:13px; font-weight:700; color:var(--text-main); line-height:1.8; margin:0; }
   .rm-quote span{ font-size:10.5px; color:var(--text-muted); margin-top:8px; display:block; }
+
+  /* ===== Goals / OKR-KPI ===== */
+  .goal-progress-ring{ position:relative; width:44px; height:44px; flex-shrink:0; }
+  .goal-progress-ring svg{ transform:rotate(-90deg); }
+  .goal-progress-ring span{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:800; color:var(--text-main); }
+
+  .goals-page-layout{ display:flex; gap:32px; padding:14px 22px 0; align-items:flex-start; }
+  .goals-global-rail{
+    flex-shrink:0; width:52px; display:flex; flex-direction:column; align-items:center; gap:10px;
+    background:rgba(255,255,255,.05); border:1px solid var(--glass-border); border-radius:26px; padding:12px 0;
+    position:sticky; top:14px;
+  }
+  .rail-icon{
+    width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:17px; cursor:pointer; color:var(--text-muted); background:transparent;
+  }
+  .rail-icon.active{
+    background: linear-gradient(180deg, var(--metal-1) 0%, var(--metal-2) 48%, var(--metal-3) 100%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.85), 0 4px 10px rgba(0,0,0,.3);
+    color:#0F1A20;
+  }
+  .goals-page-content{
+    flex:1; min-width:0; background:rgba(255,255,255,.035); border:1px solid var(--glass-border);
+    border-radius:26px; padding:16px;
+  }
+  .goals-content-title{ font-size:13px; font-weight:800; color:var(--text-main); margin-bottom:10px; }
+
+  .goal-kpi-box{ background:rgba(255,255,255,.06); border:1px solid var(--glass-border); border-radius:16px; padding:16px; margin-top:0; }
+  .goal-kpi-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .goal-kpi-head .kh-left{ display:flex; align-items:baseline; gap:8px; }
+  .goal-kpi-head b{ font-size:15px; font-weight:900; color:var(--text-main); }
+  .goal-kpi-head span{ font-size:11px; color:var(--text-muted); }
+  .kpi-edit-btn{
+    width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.1); border:1px solid var(--glass-border);
+    color:var(--text-muted); font-size:11px; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;
+  }
+  .goal-kpi-bar{ height:8px; border-radius:5px; background:#000; overflow:hidden; border:1px solid rgba(255,255,255,.1); }
+  .goal-kpi-bar div{ height:100%; background:linear-gradient(90deg, var(--metal-3), var(--metal-1)); }
+
+  .goal-week{
+    margin-top:14px; border-radius:16px; padding:14px;
+    background:rgba(255,255,255,.05); border:1px solid var(--glass-border);
+  }
+  .goal-week-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .goal-week-title{ font-size:12px; font-weight:700; color:var(--text-muted); }
+  .goal-item-row{
+    display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.14); border:1px solid var(--glass-border);
+    border-radius:14px; padding:11px 14px; margin-bottom:8px; position:relative; overflow:hidden;
+  }
+  .goal-item-row.done{ background:rgba(255,255,255,.18); border-color:rgba(34,197,94,.3); }
+  .goal-item-row.done::before{ content:""; position:absolute; top:0; bottom:0; right:0; width:6px; background:linear-gradient(180deg,#4ADE80,#16A34A); border-radius:0 14px 14px 0; }
+  .goal-item-row .gi-check{
+    width:20px; height:20px; border-radius:6px; border:1.5px solid var(--glass-border); background:transparent;
+    display:flex; align-items:center; justify-content:center; font-size:11px; color:transparent; flex-shrink:0; cursor:pointer;
+  }
+  .goal-item-row.done .gi-check{ background:#22C55E; border-color:#22C55E; color:#04140A; }
+  .goal-item-row .gi-title{ flex:1; font-size:13.5px; font-weight:700; color:var(--text-main); }
+  .goal-item-row.done .gi-title{ text-decoration:line-through; color:#15803D; }
+  .goal-item-row .gi-badge{ font-size:10px; font-weight:700; color:var(--text-muted); background:rgba(255,255,255,.15); padding:4px 9px; border-radius:8px; white-space:nowrap; }
+  .gi-del{ background:none; border:none; color:var(--text-muted); font-size:12px; width:18px; height:18px; flex-shrink:0; cursor:pointer; opacity:.7; }
+  .gi-del:hover{ color:#F87171; opacity:1; }
+  .add-item-mini-btn{
+    width:26px; height:26px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(180deg, var(--metal-1) 0%, var(--metal-2) 48%, var(--metal-3) 100%);
+    color:#0F1A20; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; border:none;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.85), 0 4px 10px rgba(0,0,0,.3);
+  }
+  .goals-history-box{ max-height:280px !important; overflow-y:auto; }
+  .goal-history-item{ display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); }
+  .goal-history-item:last-child{ border-bottom:none; }
+  .goal-history-item .gh-dot{ width:6px; height:6px; border-radius:50%; background:#22C55E; flex-shrink:0; }
+  .goal-history-item .gh-title{ flex:1; font-size:12px; color:var(--text-main); }
+
+  .goal-longmonth{
+    background:rgba(255,255,255,.05); border:1px solid var(--glass-border); border-radius:16px;
+    padding:12px 14px; margin-bottom:10px;
+  }
+  .goal-longmonth.open{ border-color:rgba(255,255,255,.22); }
+  .goal-longmonth-head{ display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .goal-longmonth-title{ font-size:13px; font-weight:800; color:var(--text-main); flex:1; }
+  .goal-longmonth-meta{ font-size:10.5px; color:var(--text-muted); font-weight:700; }
+  .goal-longmonth-chevron{ font-size:10px; color:var(--text-muted); transition:transform .3s var(--spring); }
+  .goal-longmonth.open .goal-longmonth-chevron{ transform:rotate(180deg); }
+  .goal-longmonth-body{ margin-top:12px; }
+  .goal-history-item .gh-meta{ font-size:10px; color:var(--text-muted); }
+  .goal-empty{ text-align:center; color:var(--text-muted); font-size:12px; padding:20px; }
 
   .rm-pills-wrap{ padding:14px 22px 0; }
   .rm-pills{ display:flex; background:rgba(204,208,207,0.10); border-radius:18px; padding:4px; border:1px solid var(--glass-border); }
@@ -788,61 +894,125 @@
 
     <!-- WEEKLY ROUTINE VIEW -->
     <section id="view-weekly" class="view">
-      <header class="app-header"><div><div class="app-title" style="font-size:24px;">روتین هفتگی</div></div></header>
+      <header class="app-header"><div><div class="app-title" style="font-size:24px;">Weekly Routine</div></div></header>
       <div class="weekly-chart-wrap" id="weeklyChart"></div>
       <div class="weekly-boxes" id="weeklyBoxes"></div>
     </section>
 
     <!-- PROGRESS VIEW (COMPLETELY REBUILT & DETAILED) -->
     <section id="view-progress" class="view">
-      <header class="app-header"><div><div class="app-title" style="font-size:24px;">مرکز آنالیز پیشرفت</div></div></header>
-      
-      <div class="analytics-overview">
-        <div class="analytics-info">
-          <h3 id="analyticsTitle">عملکرد کلی هفته</h3>
-          <p id="analyticsSubtitle">تحلیل دقیق میزان راندمان سیستم</p>
+      <header class="app-header"><div><div class="app-title" style="font-size:24px;">Goals</div></div></header>
+
+      <div style="padding:0 22px 12px; display:flex; justify-content:flex-end; align-items:center;">
+        <button class="btn btn-primary" id="btnAddGoal" style="width:auto; margin:0; padding:10px 18px; font-size:12.5px;">+ New Goal</button>
+      </div>
+
+      <div class="goals-page-layout">
+        <div class="goals-global-rail">
+          <div class="rail-icon active" id="railScopeShort" onclick="selectGlobalScope('short')" title="Short-term Goals"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="none"/></svg></div>
+          <div class="rail-icon" id="railScopeLong" onclick="selectGlobalScope('long')" title="Long-term Goals"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 2-3 6 7H3z"/></svg></div>
         </div>
-        <div class="analytics-ring" id="analyticsRing">
-          <span id="analyticsRingText">۰٪</span>
+        <div class="goals-page-content">
+          <div class="goals-content-title" id="goalsScopeTitle">Short-term Goals</div>
+          <div class="rm-stages" id="goalsList" style="padding:0;"></div>
         </div>
       </div>
 
-      <div class="section-label">تحلیل تفکیکی روزهای هفته (روی هر روز بزنید تا جزئیات باز شود)</div>
-      
-      <!-- Dynamic Insight Box Added Here -->
-      <div class="dynamic-insight" id="dynamicInsightBox"></div>
-      
-      <!-- Pro Interactive Analytics Grid -->
-      <div class="pro-analytics-grid" id="proAnalyticsGrid"></div>
-      
-      <div class="stat-card">
-        <div class="stat-box" onclick="openMetricModal('streak')">
-          <div class="n" id="statStreak">۱</div>
-          <div class="l">سیکل استمرار</div>
-        </div>
-        <div class="stat-box" onclick="openMetricModal('total')">
-          <div class="n" id="statTotal">۰</div>
-          <div class="l">دستورات متصل</div>
-        </div>
-        <div class="stat-box" onclick="openMetricModal('efficiency')">
-          <div class="n" id="statEfficiency">۰٪</div>
-          <div class="l">ضریب بهره‌وری</div>
-        </div>
-      </div>
-
-      <div class="pr-card">
-        <h4>رکوردهای شخصی (PR Tracker)</h4>
-        <div class="pr-list" id="prList">
-          <div class="pr-item"><span class="pr-title">حداکثر تسک روزانه</span><span class="pr-val" id="prMaxDaily">۰ دستور</span></div>
-          <div class="pr-item"><span class="pr-title">ثبات سیستم (Streak)</span><span class="pr-val" id="prStreakVal">۱ روز</span></div>
-        </div>
-      </div>
+      <div class="rm-section-title">Recent History</div>
+      <div class="rm-stages" id="goalsHistory"></div>
 
     </section>
 
+    <!-- ADD GOAL MODAL -->
+    <div id="addGoalModal" class="modal-overlay-full">
+      <div class="modal-sheet-full">
+        <h3>New Goal</h3>
+        <div class="okr-field"><label>عنوان هدف</label><input type="text" id="goalTitleInput" placeholder="مثلاً زبان فرانسه"></div>
+        <div class="okr-field"><label>ایموجی</label><input type="text" id="goalIconInput" placeholder="🎯" maxlength="2" style="text-align:center;"></div>
+        <div class="okr-field"><label>مدت (ماه)</label>
+          <select id="goalMonthsInput">
+            <option value="2">۲ ماه</option>
+            <option value="3">۳ ماه</option>
+            <option value="4">۴ ماه</option>
+            <option value="5">۵ ماه</option>
+            <option value="6" selected>۶ ماه</option>
+            <option value="7">۷ ماه</option>
+            <option value="8">۸ ماه</option>
+            <option value="9">۹ ماه</option>
+            <option value="10">۱۰ ماه</option>
+            <option value="11">۱۱ ماه</option>
+            <option value="12">۱۲ ماه</option>
+          </select>
+        </div>
+        <div class="okr-field"><label>شروع از ماه چندم؟ (اگه از وسط راه شروع می‌کنی)</label>
+          <input type="number" id="goalStartMonthInput" value="1" min="1">
+        </div>
+        <p style="font-size:11px; color:var(--text-muted); margin:-4px 0 12px; line-height:1.7;">لازم نیست همه‌ی ماه‌ها رو الان پر کنی — فقط همین ماه و ماه بعدش کافیه، بقیه رو هروقت رسیدی اضافه کن.</p>
+        <div class="okr-actions">
+          <button class="btn btn-ghost" id="cancelAddGoal" style="margin:0;">انصراف</button>
+          <button class="btn btn-primary" id="saveGoalBtn" style="margin:0;">ایجاد هدف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD WEEK ITEM MODAL -->
+    <div id="addGoalItemModal" class="modal-overlay-full">
+      <div class="modal-sheet-full">
+        <h3>افزودن اقدام هفتگی</h3>
+        <div class="okr-field"><label>عنوان</label><input type="text" id="giTitleInput" placeholder="مثلاً یادگیری ۵۰ لغت"></div>
+        <div class="okr-field"><label>نوع</label>
+          <div class="composer-type-toggle" style="margin-top:4px;">
+            <button class="type-btn active" id="giTypeOnce" type="button">یک‌باره</button>
+            <button class="type-btn" id="giTypeRecurring" type="button">تکرارشونده</button>
+          </div>
+        </div>
+        <div class="day-selector" id="giDaySelector" style="display:none;">
+          <button class="day-chip-btn selected" data-day="0">شنبه</button>
+          <button class="day-chip-btn" data-day="1">یکشنبه</button>
+          <button class="day-chip-btn" data-day="2">دوشنبه</button>
+          <button class="day-chip-btn" data-day="3">سه‌شنبه</button>
+          <button class="day-chip-btn" data-day="4">چهارشنبه</button>
+          <button class="day-chip-btn" data-day="5">پنج‌شنبه</button>
+          <button class="day-chip-btn" data-day="6">جمعه</button>
+        </div>
+        <div class="okr-field"><label>این اقدام وقتی تیک بخوره، چند واحد از هدف ماه رو پر می‌کنه؟</label><input type="number" id="giValueInput" value="1" min="1"></div>
+        <p style="font-size:10.5px; color:var(--text-muted); margin:-6px 0 12px; line-height:1.7;">مثلاً اگه هدف ماه «۵۰۰ لغت» ـه و این اقدام «۲۰ لغت» یاد می‌ده، اینجا بنویس ۲۰. هر بار تیکش بزنی، ۲۰ تا به عدد پیشرفت ماه اضافه می‌شه.</p>
+        <div class="okr-actions">
+          <button class="btn btn-ghost" id="cancelAddGoalItem" style="margin:0;">انصراف</button>
+          <button class="btn btn-primary" id="saveGoalItemBtn" style="margin:0;">افزودن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDIT MONTH KPI MODAL -->
+    <div id="editKpiModal" class="modal-overlay-full">
+      <div class="modal-sheet-full">
+        <h3>هدف عددی این ماه (KPI)</h3>
+        <p style="font-size:11px; color:var(--text-muted); margin:-8px 0 14px; line-height:1.8;">مشخص کن این ماه قراره به چه عددی برسی — مثلاً «۵۰۰ لغت»، «۲۰ ساعت مطالعه»، یا «۳ پروژه».</p>
+        <div class="okr-field"><label>واحد اندازه‌گیری</label>
+          <select id="kpiUnitSelect">
+            <option value="لغت">لغت</option>
+            <option value="صفحه">صفحه</option>
+            <option value="ساعت">ساعت</option>
+            <option value="جلسه">جلسه</option>
+            <option value="پروژه">پروژه</option>
+            <option value="درصد">درصد</option>
+            <option value="دلار">دلار</option>
+            <option value="__custom">واحد دیگه (خودم می‌نویسم)</option>
+          </select>
+        </div>
+        <div class="okr-field" id="kpiCustomUnitWrap" style="display:none;"><label>واحد دلخواه</label><input type="text" id="kpiCustomUnitInput" placeholder="مثلاً کلمه، مشتری، فصل"></div>
+        <div class="okr-field"><label>عدد هدف این ماه</label><input type="number" id="kpiTargetInput" value="100" min="1"></div>
+        <div class="okr-actions">
+          <button class="btn btn-ghost" id="cancelEditKpi" style="margin:0;">انصراف</button>
+          <button class="btn btn-primary" id="saveKpiBtn" style="margin:0;">ذخیره</button>
+        </div>
+      </div>
+    </div>
+
     <!-- SETTINGS VIEW -->
     <section id="view-settings" class="view">
-      <header class="app-header"><div><div class="app-title" style="font-size:24px;">تنظیمات پالس</div></div></header>
+      <header class="app-header"><div><div class="app-title" style="font-size:24px;">Pulse Settings</div></div></header>
 
       <div class="settings-card"><h4>وضعیت مدار</h4><p id="statusText">سیستم در پایداری کامل به سر می‌برد.</p></div>
       <div class="settings-card">
@@ -864,7 +1034,7 @@
 
     <!-- ROADMAP VIEW -->
     <section id="view-roadmap" class="view">
-      <header class="app-header"><div><div class="app-title" style="font-size:24px;">نقشه مسیر</div></div></header>
+      <header class="app-header"><div><div class="app-title" style="font-size:24px;">Roadmap</div></div></header>
 
       <div class="rm-pills-wrap">
         <div class="rm-pills">
@@ -945,16 +1115,6 @@
       <button class="btn btn-ghost" id="modalCancel" style="margin-top:0;">لغو</button>
       <button class="btn btn-primary" id="modalConfirm" style="margin-top:0;">تأیید و ثبت</button>
     </div>
-  </div>
-</div>
-
-<!-- Metric Breakdown Modal -->
-<div id="metricModal">
-  <div class="metric-box">
-    <h3 id="metricModalTitle">جزئیات شاخص</h3>
-    <p id="metricModalDesc">دلایل و فرمول محاسبه این عدد در سیستم پالس.</p>
-    <div class="metric-reason-list" id="metricReasonList"></div>
-    <button class="btn btn-primary" onclick="closeMetricModal()" style="margin-top:0;">متوجه شدم</button>
   </div>
 </div>
 
@@ -1064,7 +1224,7 @@ function pad2(n){ return String(n).padStart(2,'0'); }
 function isoDate(gy,gm,gd){ return gy+'-'+pad2(gm)+'-'+pad2(gd); }
 
 const STORAGE_KEY = 'plan-time-v7';
-let memoryStorage = { daysUsed: 1, demoOffset: 0, completedByDate: {}, tasks: [], routineTasks: [], scratchpad: '', roadmapChecks: {} };
+let memoryStorage = { daysUsed: 1, demoOffset: 0, completedByDate: {}, tasks: [], routineTasks: [], scratchpad: '', roadmapChecks: {}, goals: [] };
 
 function loadState() {
   try {
@@ -1073,6 +1233,7 @@ function loadState() {
       if(data) {
         memoryStorage = JSON.parse(data);
         if(!memoryStorage.roadmapChecks) memoryStorage.roadmapChecks = {};
+        if(!memoryStorage.goals) memoryStorage.goals = [];
         if(!memoryStorage.completedByDate) memoryStorage.completedByDate = {};
         if(!memoryStorage.tasks) memoryStorage.tasks = [];
         if(!memoryStorage.routineTasks) memoryStorage.routineTasks = [];
@@ -1266,7 +1427,7 @@ function renderChartOnly(){
 function buildTaskRowHTML(t, day, justDone){
   const isDone = (memoryStorage.completedByDate[day.dateKey] || []).includes(t.id);
   const time = formatTimeRange(t);
-  return `<div class="day-box-task ${isDone ? 'done' : ''} ${justDone ? 'just-completed revealed' : ''}" data-task-id="${t.id}" onclick="this.classList.toggle('revealed')">
+  return `<div class="day-box-task ${isDone ? 'done' : ''} ${justDone ? 'just-completed revealed' : ''}" data-task-id="${t.id}" data-date-key="${day.dateKey}" onclick="this.classList.toggle('revealed')">
       <div class="dbt-title ${isDone ? 'done' : ''}">${t.title}</div>
       ${time ? `<div class="dbt-time">${time}</div>` : ''}
       <div class="dbt-actions" onclick="event.stopPropagation()">
@@ -1360,7 +1521,7 @@ window.toggleRoutine = function(id, dateKey) {
   }
   saveState();
 
-  const rowEl = document.querySelector(`.day-box-task[data-task-id="${id}"]`);
+  const rowEl = document.querySelector(`.day-box-task[data-task-id="${id}"][data-date-key="${dateKey}"]`);
   if(rowEl){
     rowEl.classList.toggle('done', becomingDone);
     rowEl.querySelector('.dbt-title').classList.toggle('done', becomingDone);
@@ -1385,12 +1546,13 @@ window.toggleRoutine = function(id, dateKey) {
 };
 
 window.deleteRoutine = function(id) {
-  const rowEl = document.querySelector(`.day-box-task[data-task-id="${id}"]`);
+  const rowEls = document.querySelectorAll(`.day-box-task[data-task-id="${id}"]`);
+  const affectedDateKeys = Array.from(rowEls).map(el => el.dataset.dateKey);
 
   memoryStorage.routineTasks = memoryStorage.routineTasks.filter(x => x.id !== id);
   saveState();
 
-  if(rowEl){
+  rowEls.forEach(rowEl => {
     const tasksEl = rowEl.closest('.day-box-tasks');
     rowEl.style.transition = 'opacity .2s ease, max-height .25s ease, margin .25s ease, padding .25s ease';
     rowEl.style.opacity = '0';
@@ -1400,11 +1562,8 @@ window.deleteRoutine = function(id) {
       rowEl.remove();
       if(tasksEl && tasksEl.classList.contains('expanded')) tasksEl.style.maxHeight = tasksEl.scrollHeight + 'px';
     }, 260);
-  }
-  const { dayData } = getWeekDayData();
-  const box = dayData.find(d => d.i === selectedDayIndex);
-  if(box) refreshDayBadge(box.dateKey);
-  else dayData.forEach(d => refreshDayBadge(d.dateKey));
+  });
+  affectedDateKeys.forEach(dk => refreshDayBadge(dk));
   renderChartOnly();
   renderProgress();
 };
@@ -1456,143 +1615,430 @@ function animateValue(id, start, end, duration) {
 }
 
 /* Rebuilt Advanced Pro Analytics Grid with Details */
-let activeDetailDay = null;
 
 function renderProgress() {
-  const grid = document.getElementById('proAnalyticsGrid');
-  grid.innerHTML = '';
-  const today = new Date();
-  const jToday = getJalaliDayOfWeek(today);
-
-  let totalWeekExpected = 0;
-  let totalWeekDone = 0;
-  let maxDailyDone = 0;
-
-  for(let i=0; i<7; i++) {
-    const d = new Date(today);
-    d.setDate(today.getDate() + (i - jToday));
-    const dateKey = d.toISOString().split('T')[0];
-    
-    const doneList = memoryStorage.completedByDate[dateKey] || [];
-    const doneCount = doneList.length;
-    if(doneCount > maxDailyDone) maxDailyDone = doneCount;
-
-    const expectedTasks = memoryStorage.routineTasks.filter(t => {
-      if(Array.isArray(t.days)) return t.days.includes(i);
-      return t.dayOfWeek === i;
-    });
-    const expected = expectedTasks.length;
-
-    totalWeekExpected += expected;
-    totalWeekDone += doneCount;
-
-    const isToday = i === jToday;
-    const isActive = activeDetailDay === i;
-
-    // --- منطق ایجاد نوارهای تکه‌تکه (Segmented) ---
-    let segmentsHtml = '';
-    if(expected === 0) {
-       segmentsHtml = `<div class="pro-segment ${doneCount > 0 ? 'done' : ''}"></div>`;
-    } else {
-       for(let s=0; s<expected; s++) {
-         segmentsHtml += `<div class="pro-segment ${s < doneCount ? 'done' : ''}"></div>`;
-       }
-    }
-
-    const card = document.createElement('div');
-    card.className = `pro-day-card ${isToday ? 'is-today' : ''} ${isActive ? 'active-detail' : ''}`;
-    card.style.animationDelay = `${i * 0.05}s`; 
-    card.onclick = () => {
-      activeDetailDay = activeDetailDay === i ? null : i;
-      renderProgress();
-    };
-
-    card.innerHTML = `
-      <div class="pro-day-header">
-        <div class="pro-day-title">${PDAYS[i]} ${isToday ? '⭐' : ''}</div>
-        <div class="pro-day-stat">${faNum(doneCount)} از ${faNum(expected)}</div>
-      </div>
-      <div class="pro-progress-track">
-        ${segmentsHtml}
-      </div>
-      <div class="pro-day-details">
-        <strong>وضعیت دستورات این روز:</strong><br>
-        ${doneCount > 0 ? `شما ${faNum(doneCount)} دستور را با موفقیت در این روز به سرانجام رساندید.` : 'هیچ دستوری در این روز تکمیل نشده است.'}
-      </div>
-    `;
-    grid.appendChild(card);
-  }
-
-  let weekPct = totalWeekExpected > 0 ? Math.min(100, Math.round((totalWeekDone / totalWeekExpected) * 100)) : (totalWeekDone > 0 ? 100 : 0);
-  document.getElementById('analyticsRing').style.background = `conic-gradient(var(--accent) ${weekPct * 3.6}deg, rgba(128,128,128,0.1) 0deg)`;
-  document.getElementById('analyticsSubtitle').textContent = `تکمیل ${faNum(totalWeekDone)} دستور از ${faNum(totalWeekExpected)} کل برنامه‌های هفته`;
-
-  const totalRoutines = Object.values(memoryStorage.completedByDate).reduce((a,b)=>a+b.length, 0);
-  const totalOnce = memoryStorage.tasks.filter(t=>t.done).length;
-  const totalDone = totalRoutines + totalOnce;
-  const efficiency = totalWeekExpected > 0 ? Math.min(100, Math.round((totalWeekDone / totalWeekExpected) * 100)) : (totalDone > 0 ? 100 : 0);
-  
-  // فراخوانی انیمیشن‌های شمارشگر
-  animateValue('analyticsRingText', 0, weekPct, 1200);
-  animateValue('statTotal', 0, totalDone, 800);
-  animateValue('statStreak', 0, effectiveDay(), 800);
-  animateValue('statEfficiency', 0, efficiency, 1000);
-
-  document.getElementById('prStreakVal').textContent = faNum(effectiveDay()) + ' روز';
-  document.getElementById('prMaxDaily').textContent = faNum(maxDailyDone) + ' دستور';
   document.getElementById('statusText').textContent = `سیستم در سیکل روز ${faNum(effectiveDay())} فعال است. تسک‌های فعال: ${memoryStorage.tasks.length} | روتین‌ها: ${memoryStorage.routineTasks.length}`;
+  renderGoals();
+}
 
-  // --- منطق تحلیل پویای متن ---
-  const insightBox = document.getElementById('dynamicInsightBox');
-  if(insightBox) {
-    if (efficiency === 100 && totalWeekExpected > 0) {
-      insightBox.innerHTML = `<span class="dynamic-insight-icon">🏆</span><span>فوق‌العاده بود میکائیل! سیستم در بالاترین سطح راندمان کار می‌کنه و تمام دستورات کامل شدن.</span>`;
-    } else if (efficiency >= 70) {
-      insightBox.innerHTML = `<span class="dynamic-insight-icon">⚡</span><span>روند بسیار خوبی داری. با همین قدرت ادامه بده تا مدار استمرارت پایدار بمونه.</span>`;
-    } else if (efficiency > 30) {
-      insightBox.innerHTML = `<span class="dynamic-insight-icon">🌱</span><span>هنوز جا برای پیشرفت هست. چند تا دستور رو از دست دادی، اما سیکل فردا رو قوی‌تر شروع کن.</span>`;
+/* ===== Goals (OKR → KPI → Weekly action) ===== */
+let goalOpenId = null;
+let globalGoalScope = 'short';
+const goalLongOpenMonth = {};
+
+function computeMonthProgress(month){
+  let current = 0;
+  month.weeks.forEach(week => {
+    week.items.forEach(item => {
+      const done = item.type === 'once'
+        ? !!item.done
+        : Object.values(memoryStorage.completedByDate).some(list => list.includes(item.routineTaskId));
+      if(done) current += (item.value || 1);
+    });
+  });
+  return { current, target: month.targetValue || 0 };
+}
+
+function computeGoalProgress(goal){
+  let current = 0, target = 0;
+  goal.months.forEach(m => {
+    const p = computeMonthProgress(m);
+    current += p.current; target += p.target;
+  });
+  return target > 0 ? Math.min(100, Math.round((current/target)*100)) : 0;
+}
+
+function buildGoalCard(goal){
+  const isOpen = goalOpenId === goal.id;
+  const pct = computeGoalProgress(goal);
+
+  let contentHtml = '';
+  if(isOpen){
+    if(globalGoalScope === 'short'){
+      const month = goal.months[0];
+      const mp = computeMonthProgress(month);
+      const barPct = mp.target > 0 ? Math.min(100, Math.round((mp.current/mp.target)*100)) : 0;
+
+      const weeksHtml = month.weeks.map((week, wi) => {
+        const itemsHtml = week.items.length ? week.items.map(item => {
+          const done = item.type === 'once'
+            ? !!item.done
+            : Object.values(memoryStorage.completedByDate).some(list => list.includes(item.routineTaskId));
+          const badge = item.type === 'recurring'
+            ? item.days.map(d => PDAYS[d].slice(0,3)).join('،')
+            : `${faNum(item.value||1)} امتیاز`;
+          return `<div class="goal-item-row ${done?'done':''}" data-item-id="${item.id}">
+            <div class="gi-check" onclick="toggleGoalItem('${goal.id}',0,${wi},'${item.id}')">✓</div>
+            <div class="gi-title">${item.title}</div>
+            <div class="gi-badge">${badge}</div>
+            <button class="gi-del" onclick="deleteGoalItem('${goal.id}',0,${wi},'${item.id}')">✕</button>
+          </div>`;
+        }).join('') : `<div class="goal-empty" style="padding:8px;">اقدامی ثبت نشده</div>`;
+
+        return `<div class="goal-week">
+          <div class="goal-week-head">
+            <div class="goal-week-title">هفته ${faNum(wi+1)}</div>
+            <button class="add-item-mini-btn" onclick="openAddGoalItemModal('${goal.id}',0,${wi})">+</button>
+          </div>
+          ${itemsHtml}
+        </div>`;
+      }).join('');
+
+      contentHtml = `
+        <div class="goal-kpi-box">
+          <div class="goal-kpi-head">
+            <div class="kh-left"><b>${faNum(mp.current)} / ${faNum(mp.target)}</b><span>${month.metricLabel || 'واحد'}</span></div>
+            <div class="kpi-edit-btn" onclick="openEditKpiModal('${goal.id}',0)">✎</div>
+          </div>
+          <div class="goal-kpi-bar"><div style="width:${barPct}%"></div></div>
+        </div>
+        ${weeksHtml}
+      `;
     } else {
-      insightBox.innerHTML = `<span class="dynamic-insight-icon">🔋</span><span>سیستم نیاز به شارژ داره. وقتشه انرژی بگیری و دستورات ثبت شده رو به جریان بندازی!</span>`;
+      // long-term: months[1:] as a LIST — each month is its own collapsible card with its own checklist
+      const longMonths = goal.months.slice(1);
+      contentHtml = longMonths.map((month, li) => {
+        const mi = li + 1; // real index in goal.months
+        const expanded = (goalLongOpenMonth[goal.id] === mi);
+        const mp = computeMonthProgress(month);
+        const barPct = mp.target > 0 ? Math.min(100, Math.round((mp.current/mp.target)*100)) : 0;
+
+        let bodyHtml = '';
+        if(expanded){
+          const items = month.weeks[0].items;
+          const itemsHtml = items.length ? items.map(item => {
+            const done = item.type === 'once'
+              ? !!item.done
+              : Object.values(memoryStorage.completedByDate).some(list => list.includes(item.routineTaskId));
+            const badge = item.type === 'recurring'
+              ? item.days.map(d => PDAYS[d].slice(0,3)).join('،')
+              : `${faNum(item.value||1)} امتیاز`;
+            return `<div class="goal-item-row ${done?'done':''}" data-item-id="${item.id}">
+              <div class="gi-check" onclick="toggleGoalItem('${goal.id}',${mi},0,'${item.id}')">✓</div>
+              <div class="gi-title">${item.title}</div>
+              <div class="gi-badge">${badge}</div>
+              <button class="gi-del" onclick="deleteGoalItem('${goal.id}',${mi},0,'${item.id}')">✕</button>
+            </div>`;
+          }).join('') : `<div class="goal-empty" style="padding:8px;">هنوز چیزی برای این ماه ننوشتی</div>`;
+
+          bodyHtml = `<div class="goal-longmonth-body expanded">
+            <div class="goal-kpi-box">
+              <div class="goal-kpi-head">
+                <div class="kh-left"><b>${faNum(mp.current)} / ${faNum(mp.target)}</b><span>${month.metricLabel || 'واحد'}</span></div>
+                <div class="kpi-edit-btn" onclick="event.stopPropagation(); openEditKpiModal('${goal.id}',${mi})">✎</div>
+              </div>
+              <div class="goal-kpi-bar"><div style="width:${barPct}%"></div></div>
+            </div>
+            <div class="goal-week" style="margin-top:10px;">
+              <div class="goal-week-head">
+                <div class="goal-week-title">چک‌لیست</div>
+                <button class="add-item-mini-btn" onclick="event.stopPropagation(); openAddGoalItemModal('${goal.id}',${mi},0)">+</button>
+              </div>
+              ${itemsHtml}
+            </div>
+          </div>`;
+        }
+
+        return `<div class="goal-longmonth ${expanded?'open':''}">
+          <div class="goal-longmonth-head" onclick="toggleLongMonth('${goal.id}',${mi})">
+            <div class="goal-longmonth-title">${month.title}</div>
+            <div class="goal-longmonth-meta">${faNum(mp.current)}/${faNum(mp.target)} ${month.metricLabel||'واحد'}</div>
+            <div class="goal-longmonth-chevron">▾</div>
+          </div>
+          ${bodyHtml}
+        </div>`;
+      }).join('');
     }
   }
+
+  return `<div class="stage-card ${isOpen?'open':''}" data-goal-id="${goal.id}">
+    <div class="stage-head" onclick="toggleGoalCard('${goal.id}')">
+      <div class="stage-icon" style="font-size:23px; width:44px; height:44px;">${goal.icon || '🎯'}</div>
+      <div class="stage-title-wrap"><h3>${goal.title}</h3><p>${goal.months.length} ماه · ${faNum(pct)}٪ پیشرفت</p></div>
+      <div class="goal-progress-ring">
+        <svg width="44" height="44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="113" stroke-dashoffset="${113 - (113*pct/100)}" stroke-linecap="round"/></svg>
+        <span>${faNum(pct)}٪</span>
+      </div>
+      <button class="gi-del" onclick="event.stopPropagation(); deleteGoal('${goal.id}')">✕</button>
+    </div>
+    <div class="stage-body ${isOpen?'expanded':''}">${contentHtml}</div>
+  </div>`;
 }
 
-/* Metric Modal Breakdown Logic */
-function openMetricModal(type) {
-  const modal = document.getElementById('metricModal');
-  const title = document.getElementById('metricModalTitle');
-  const desc = document.getElementById('metricModalDesc');
-  const list = document.getElementById('metricReasonList');
-  list.innerHTML = '';
+function renderGoals(){
+  const listEl = document.getElementById('goalsList');
+  if(!listEl) return;
 
-  if(type === 'streak') {
-    title.textContent = 'تحلیل سیکل استمرار (Streak)';
-    desc.textContent = 'این عدد نشان‌دهنده تعداد روزهای پیاپی که سیستم شما در حال اجرا و پایش چرخه زمانی بوده است.';
-    list.innerHTML = `
-      <div class="metric-reason-item"><span>روزهای سپری شده</span><span>${faNum(effectiveDay())} روز</span></div>
-      <div class="metric-reason-item"><span>ضریب پایداری مدار</span><span>۹۸.۴٪</span></div>
-    `;
-  } else if(type === 'total') {
-    title.textContent = 'تحلیل دستورات متصل (Total Connected)';
-    desc.textContent = 'مجموع کل تسک‌های زمان‌دار و روتین‌های هفتگی که در حافظه سیستم ثبت و پردازش شده‌اند.';
-    list.innerHTML = `
-      <div class="metric-reason-item"><span>تسک‌های موقت</span><span>${faNum(memoryStorage.tasks.length)} دستور</span></div>
-      <div class="metric-reason-item"><span>روتین‌های هفتگی</span><span>${faNum(memoryStorage.routineTasks.length)} دستور</span></div>
-    `;
-  } else if(type === 'efficiency') {
-    title.textContent = 'تحلیل ضریب بهره‌وری (Efficiency)';
-    desc.textContent = 'نسبت دستورات تکمیل‌شده به کل دستورات انتظار رفته در هفته جاری بر اساس فرمول KPI.';
-    list.innerHTML = `
-      <div class="metric-reason-item"><span>انجام موفق بدون تاخیر</span><span>استاندارد عالی</span></div>
-      <div class="metric-reason-item"><span>معیار سنجش</span><span>بر اساس کلیک روی تیک‌ها</span></div>
-    `;
+  document.getElementById('railScopeShort').classList.toggle('active', globalGoalScope === 'short');
+  document.getElementById('railScopeLong').classList.toggle('active', globalGoalScope === 'long');
+  document.getElementById('goalsScopeTitle').textContent = globalGoalScope === 'short' ? 'Short-term Goals' : 'Long-term Goals';
+
+  if(!memoryStorage.goals.length){
+    listEl.innerHTML = `<div class="goal-empty">هنوز هدفی ثبت نکردی — با «+ New Goal» شروع کن</div>`;
+  } else {
+    listEl.innerHTML = memoryStorage.goals.map(buildGoalCard).join('');
+    const openCard = listEl.querySelector('.stage-body.expanded');
+    if(openCard) openCard.style.maxHeight = openCard.scrollHeight + 'px';
   }
-  modal.style.display = 'flex';
+  renderGoalsHistory();
 }
 
-function closeMetricModal() {
-  document.getElementById('metricModal').style.display = 'none';
+window.toggleGoalCard = function(goalId){
+  goalOpenId = goalOpenId === goalId ? null : goalId;
+  renderGoals();
+};
+window.selectGlobalScope = function(scope){
+  globalGoalScope = scope;
+  renderGoals();
+};
+window.toggleLongMonth = function(goalId, monthIdx){
+  goalLongOpenMonth[goalId] = goalLongOpenMonth[goalId] === monthIdx ? null : monthIdx;
+  renderGoals();
+};
+
+window.toggleGoalItem = function(goalId, monthIdx, weekIdx, itemId){
+  const goal = memoryStorage.goals.find(g => g.id === goalId);
+  if(!goal) return;
+  const item = goal.months[monthIdx].weeks[weekIdx].items.find(it => it.id === itemId);
+  if(!item) return;
+  if(item.type === 'once'){
+    item.done = !item.done;
+  } else {
+    const todayKey = new Date().toISOString().split('T')[0];
+    if(!memoryStorage.completedByDate[todayKey]) memoryStorage.completedByDate[todayKey] = [];
+    const list = memoryStorage.completedByDate[todayKey];
+    if(list.includes(item.routineTaskId)){
+      memoryStorage.completedByDate[todayKey] = list.filter(x => x !== item.routineTaskId);
+    } else {
+      list.push(item.routineTaskId);
+    }
+  }
+  saveState();
+
+  // Surgical DOM update — avoids rebuilding the whole card (which caused it to visibly close/reopen)
+  const done = item.type === 'once' ? !!item.done
+    : Object.values(memoryStorage.completedByDate).some(list => list.includes(item.routineTaskId));
+  const rowEl = document.querySelector(`.goal-item-row[data-item-id="${itemId}"]`);
+  if(rowEl){
+    rowEl.classList.toggle('done', done);
+    const titleEl = rowEl.querySelector('.gi-title');
+    if(titleEl) titleEl.classList.toggle('done', done);
+  }
+  const cardEl = document.querySelector(`.stage-card[data-goal-id="${goalId}"]`);
+  if(cardEl){
+    const month = goal.months[monthIdx];
+    const mp = computeMonthProgress(month);
+    const barPct = mp.target > 0 ? Math.min(100, Math.round((mp.current/mp.target)*100)) : 0;
+    // update whichever KPI box is currently visible for this month
+    cardEl.querySelectorAll('.goal-kpi-box').forEach(box => {
+      const bEl = box.querySelector('.kh-left b');
+      const barEl = box.querySelector('.goal-kpi-bar div');
+      if(bEl && barEl){
+        bEl.textContent = `${faNum(mp.current)} / ${faNum(mp.target)}`;
+        barEl.style.width = barPct + '%';
+      }
+    });
+    if(monthIdx > 0){
+      const metaEl = cardEl.querySelector(`.goal-longmonth.open .goal-longmonth-meta`);
+      if(metaEl) metaEl.textContent = `${faNum(mp.current)}/${faNum(mp.target)} ${month.metricLabel||'واحد'}`;
+    }
+    const pct = computeGoalProgress(goal);
+    const ringCircle = cardEl.querySelector('.goal-progress-ring circle:last-child');
+    const ringText = cardEl.querySelector('.goal-progress-ring span');
+    if(ringCircle) ringCircle.setAttribute('stroke-dashoffset', 113 - (113*pct/100));
+    if(ringText) ringText.textContent = faNum(pct) + '٪';
+    const metaP = cardEl.querySelector('.stage-title-wrap p');
+    if(metaP) metaP.textContent = `${goal.months.length} ماه · ${faNum(pct)}٪ پیشرفت`;
+  }
+  renderWeekly();
+  renderGoalsHistory();
+};
+
+window.deleteGoalItem = function(goalId, monthIdx, weekIdx, itemId){
+  const goal = memoryStorage.goals.find(g => g.id === goalId);
+  if(!goal) return;
+  const week = goal.months[monthIdx].weeks[weekIdx];
+  const item = week.items.find(it => it.id === itemId);
+  if(item && item.type === 'recurring' && item.routineTaskId){
+    memoryStorage.routineTasks = memoryStorage.routineTasks.filter(rt => rt.id !== item.routineTaskId);
+    Object.keys(memoryStorage.completedByDate).forEach(dk => {
+      memoryStorage.completedByDate[dk] = memoryStorage.completedByDate[dk].filter(id => id !== item.routineTaskId);
+    });
+  }
+  week.items = week.items.filter(it => it.id !== itemId);
+  saveState();
+  renderGoals();
+  renderWeekly();
+};
+
+window.deleteGoal = function(goalId){
+  memoryStorage.goals = memoryStorage.goals.filter(g => g.id !== goalId);
+  if(goalOpenId === goalId) goalOpenId = null;
+  saveState();
+  renderGoals();
+};
+
+function renderGoalsHistory(){
+  const el = document.getElementById('goalsHistory');
+  if(!el) return;
+  const entries = [];
+  memoryStorage.goals.forEach(goal => {
+    goal.months.forEach((month, mi) => {
+      month.weeks.forEach((week, wi) => {
+        week.items.forEach(item => {
+          const done = item.type === 'once'
+            ? !!item.done
+            : Object.values(memoryStorage.completedByDate).some(list => list.includes(item.routineTaskId));
+          if(done) entries.push({ title: item.title, goalTitle: goal.title, goalId: goal.id, mi, wi, itemId: item.id });
+        });
+      });
+    });
+  });
+  if(!entries.length){
+    el.innerHTML = `<div class="goal-empty">هنوز چیزی تیک نخورده</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="stage-card open" style="padding:16px;">
+    <div class="stage-body expanded goals-history-box" style="max-height:none; opacity:1; margin-top:0;">
+    ${entries.slice(-15).reverse().map(e => `<div class="goal-history-item">
+      <div class="gh-dot"></div>
+      <div class="gh-title">${e.title}</div>
+      <div class="gh-meta">${e.goalTitle}</div>
+      <button class="gi-del" onclick="deleteGoalItem('${e.goalId}',${e.mi},${e.wi},'${e.itemId}')">✕</button>
+    </div>`).join('')}
+    </div>
+  </div>`;
 }
+
+/* Add Goal modal */
+document.getElementById('btnAddGoal').addEventListener('click', () => {
+  document.getElementById('goalTitleInput').value = '';
+  document.getElementById('goalIconInput').value = '';
+  document.getElementById('goalMonthsInput').value = '6';
+  document.getElementById('goalStartMonthInput').value = '1';
+  document.getElementById('addGoalModal').classList.add('open');
+});
+document.getElementById('cancelAddGoal').addEventListener('click', () => {
+  document.getElementById('addGoalModal').classList.remove('open');
+});
+document.getElementById('saveGoalBtn').addEventListener('click', () => {
+  const title = document.getElementById('goalTitleInput').value.trim();
+  if(!title) return;
+  const icon = document.getElementById('goalIconInput').value.trim() || '🎯';
+  const numMonths = Number(document.getElementById('goalMonthsInput').value);
+  const startMonth = Math.max(1, Number(document.getElementById('goalStartMonthInput').value) || 1);
+  const months = [];
+  for(let m=0; m<numMonths; m++){
+    const weeks = [];
+    for(let w=0; w<4; w++) weeks.push({ items: [] });
+    months.push({ title: `ماه ${faNum(startMonth + m)}`, metricLabel: 'واحد', targetValue: 100, weeks });
+  }
+  memoryStorage.goals.push({ id: 'g' + Date.now(), title, icon, months });
+  saveState();
+  document.getElementById('addGoalModal').classList.remove('open');
+  goalOpenId = null;
+  renderGoals();
+});
+
+/* Edit month KPI modal */
+let kpiEditContext = null;
+document.getElementById('kpiUnitSelect').addEventListener('change', function(){
+  document.getElementById('kpiCustomUnitWrap').style.display = this.value === '__custom' ? 'block' : 'none';
+});
+window.openEditKpiModal = function(goalId, monthIdx){
+  kpiEditContext = { goalId, monthIdx };
+  const goal = memoryStorage.goals.find(g => g.id === goalId);
+  const month = goal.months[monthIdx];
+  const presetUnits = ['لغت','صفحه','ساعت','جلسه','پروژه','درصد','دلار'];
+  const unitSelect = document.getElementById('kpiUnitSelect');
+  if(presetUnits.includes(month.metricLabel)){
+    unitSelect.value = month.metricLabel;
+    document.getElementById('kpiCustomUnitWrap').style.display = 'none';
+  } else {
+    unitSelect.value = '__custom';
+    document.getElementById('kpiCustomUnitWrap').style.display = 'block';
+    document.getElementById('kpiCustomUnitInput').value = month.metricLabel;
+  }
+  document.getElementById('kpiTargetInput').value = month.targetValue;
+  document.getElementById('editKpiModal').classList.add('open');
+};
+document.getElementById('cancelEditKpi').addEventListener('click', () => {
+  document.getElementById('editKpiModal').classList.remove('open');
+});
+document.getElementById('saveKpiBtn').addEventListener('click', () => {
+  if(!kpiEditContext) return;
+  const goal = memoryStorage.goals.find(g => g.id === kpiEditContext.goalId);
+  if(!goal) return;
+  const month = goal.months[kpiEditContext.monthIdx];
+  const unitVal = document.getElementById('kpiUnitSelect').value;
+  month.metricLabel = unitVal === '__custom' ? (document.getElementById('kpiCustomUnitInput').value.trim() || 'واحد') : unitVal;
+  month.targetValue = Number(document.getElementById('kpiTargetInput').value) || 1;
+  saveState();
+  document.getElementById('editKpiModal').classList.remove('open');
+  renderGoals();
+});
+
+/* Add Goal Item modal */
+let giContext = null;
+let giType = 'once';
+document.querySelectorAll('#giTypeOnce, #giTypeRecurring').forEach(btn => {
+  btn.addEventListener('click', () => {
+    giType = btn.id === 'giTypeOnce' ? 'once' : 'recurring';
+    document.getElementById('giTypeOnce').classList.toggle('active', giType === 'once');
+    document.getElementById('giTypeRecurring').classList.toggle('active', giType === 'recurring');
+    document.getElementById('giDaySelector').style.display = giType === 'recurring' ? 'flex' : 'none';
+  });
+});
+let giSelectedDays = [0];
+document.querySelectorAll('#giDaySelector .day-chip-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const day = Number(btn.dataset.day);
+    if(btn.classList.contains('selected')){
+      if(giSelectedDays.length > 1){ giSelectedDays = giSelectedDays.filter(d => d !== day); btn.classList.remove('selected'); }
+    } else {
+      giSelectedDays.push(day); btn.classList.add('selected');
+    }
+  });
+});
+
+window.openAddGoalItemModal = function(goalId, monthIdx, weekIdx){
+  giContext = { goalId, monthIdx, weekIdx };
+  giType = 'once';
+  giSelectedDays = [0];
+  document.getElementById('giTitleInput').value = '';
+  document.getElementById('giValueInput').value = '1';
+  document.getElementById('giTypeOnce').classList.add('active');
+  document.getElementById('giTypeRecurring').classList.remove('active');
+  document.getElementById('giDaySelector').style.display = 'none';
+  document.querySelectorAll('#giDaySelector .day-chip-btn').forEach(b => b.classList.toggle('selected', b.dataset.day === '0'));
+  document.getElementById('addGoalItemModal').classList.add('open');
+};
+document.getElementById('cancelAddGoalItem').addEventListener('click', () => {
+  document.getElementById('addGoalItemModal').classList.remove('open');
+});
+document.getElementById('saveGoalItemBtn').addEventListener('click', () => {
+  if(!giContext) return;
+  const title = document.getElementById('giTitleInput').value.trim();
+  if(!title) return;
+  const value = Number(document.getElementById('giValueInput').value) || 1;
+  const goal = memoryStorage.goals.find(g => g.id === giContext.goalId);
+  if(!goal) return;
+  const week = goal.months[giContext.monthIdx].weeks[giContext.weekIdx];
+
+  if(giType === 'once'){
+    week.items.push({ id: 'i' + Date.now(), title, type:'once', value, done:false });
+  } else {
+    const routineId = 'r' + Date.now();
+    const routineTitle = `${goal.title}: ${title}`;
+    memoryStorage.routineTasks.push({ id: routineId, title: routineTitle, days:[...giSelectedDays] });
+    week.items.push({ id: 'i' + Date.now(), title, type:'recurring', value, days:[...giSelectedDays], routineTaskId: routineId });
+  }
+  saveState();
+  document.getElementById('addGoalItemModal').classList.remove('open');
+  renderGoals();
+  renderWeekly();
+});
+
 
 /* Jalali Picker Logic */
 const nowD = new Date();
@@ -1831,7 +2277,7 @@ document.getElementById('btnNextDay').addEventListener('click', () => {
 document.getElementById('btnReset').addEventListener('click', () => {
   if(confirm('تمام اطلاعات حافظه فرمت شوند؟')) {
     try { if (typeof localStorage !== 'undefined') localStorage.removeItem(STORAGE_KEY); } catch(e){}
-    memoryStorage = { daysUsed: 1, demoOffset: 0, completedByDate: {}, tasks: [], routineTasks: [], scratchpad: '', roadmapChecks: {} };
+    memoryStorage = { daysUsed: 1, demoOffset: 0, completedByDate: {}, tasks: [], routineTasks: [], scratchpad: '', roadmapChecks: {}, goals: [] };
     document.getElementById('scratchpadInput').value = '';
     renderHome();
     renderWeekly();
